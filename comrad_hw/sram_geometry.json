@@ -1,0 +1,92 @@
+{
+  "top": "r14_engine_top",
+  "scope": "Verilator elaboration, SRAM macro binding pending",
+  "parameters": {
+    "READ_WINDOW": 32,
+    "V_PREFETCH_DEPTH": 8,
+    "PV_ENABLE_UINT8": 0
+  },
+  "configs": {
+    "shared": {
+      "A1_DEDICATED_SRAM": 0,
+      "ast_sha256": "68b6c0f5ee3db8bb7f22c106ea85d04713850525a0810f29508d79f1869ad49c",
+      "banks": [
+        {
+          "path": "r14_engine_top.builder.stats_bank",
+          "rows": 96,
+          "width": 235,
+          "address_bits": 7,
+          "ports": "1RW"
+        },
+        {
+          "path": "r14_engine_top.builder.code_bank",
+          "rows": 96,
+          "width": 165,
+          "address_bits": 7,
+          "ports": "1RW"
+        },
+        {
+          "path": "r14_engine_top.attention.attention.engine.backend.scratch[0].bank_mem",
+          "rows": 1024,
+          "width": 86,
+          "address_bits": 10,
+          "ports": "1RW"
+        },
+        {
+          "path": "r14_engine_top.attention.attention.engine.backend.scratch[1].bank_mem",
+          "rows": 1024,
+          "width": 86,
+          "address_bits": 10,
+          "ports": "1RW"
+        }
+      ],
+      "macro_bits": 214528,
+      "macro_kib": 26.1875,
+      "including_k_double_buffer_kib": 30.9375
+    },
+    "split": {
+      "A1_DEDICATED_SRAM": 1,
+      "ast_sha256": "0a147f430f1341eab7a14817ad555a6b3ba4a174fd977beaa4ea8f5661d10cf6",
+      "banks": [
+        {
+          "path": "r14_engine_top.builder.stats_bank",
+          "rows": 96,
+          "width": 235,
+          "address_bits": 7,
+          "ports": "1RW"
+        },
+        {
+          "path": "r14_engine_top.builder.code_bank",
+          "rows": 96,
+          "width": 165,
+          "address_bits": 7,
+          "ports": "1RW"
+        },
+        {
+          "path": "r14_engine_top.attention.attention.engine.backend.scratch[0].bank_mem",
+          "rows": 1024,
+          "width": 86,
+          "address_bits": 10,
+          "ports": "1RW"
+        },
+        {
+          "path": "r14_engine_top.attention.attention.engine.backend.scratch[1].bank_mem",
+          "rows": 1024,
+          "width": 86,
+          "address_bits": 10,
+          "ports": "1RW"
+        },
+        {
+          "path": "r14_engine_top.attention.attention.engine.backend.a1.local_store.pages",
+          "rows": 2048,
+          "width": 49,
+          "address_bits": 11,
+          "ports": "1RW"
+        }
+      ],
+      "macro_bits": 314880,
+      "macro_kib": 38.4375,
+      "including_k_double_buffer_kib": 43.1875
+    }
+  }
+}

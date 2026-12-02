@@ -1,0 +1,60 @@
+Extract from r14_s4_engine_structure.log
+Original SHA256: 1312e603fb4298ecb20fad47dbef5c160b438dc2a0da20ab50bdd1abddd0b4b1
+
+Checking module r14_engine_top...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== r14_engine_top ===
+
+        +----------Local Count, excluding submodules.
+        |
+    15973 wires
+  1713462 wire bits
+     3857 public wires
+   318295 public wire bits
+       58 ports
+    12783 port bits
+       96 memories
+   110267 memory bits
+    17107 cells
+     1149   $add
+       41   $and
+      317   $bmux
+        5   $bwmux
+        8   $demux
+       89   $dff
+      555   $dffe
+      864   $eq
+      213   $ge
+      202   $gt
+       28   $le
+     1265   $logic_and
+      290   $logic_not
+      327   $logic_or
+      204   $lt
+        5   $meminit
+     1043   $memrd_v2
+     1526   $memwr_v2
+      429   $mul
+     6157   $mux
+      165   $ne
+       58   $neg
+      259   $not
+       44   $or
+      101   $pmux
+      171   $reduce_and
+       96   $reduce_bool
+      251   $reduce_or
+       59   $sdff
+       22   $sdffce
+      632   $sdffe
+        5   $shift
+       37   $shiftx
+       74   $shl
+       56   $shr
+      128   $sshl
+      216   $sub
+       12   $xor
+        4   r14_sram_1p

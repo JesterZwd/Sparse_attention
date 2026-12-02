@@ -4,7 +4,9 @@
 
 **方法全称**  Contribution-Pruned Mean–Radius Attention Decoding
 
-**证据截至**  2026-11-27，覆盖 Round 14，实验发布提交为 `9979986`。 [实验发布提交](https://github.com/JesterZwd/Sparse_attention/commit/99799861517860677c160b361a519b4e9053d4d6)
+**当前配置** 112 B 摘要，32-token 页，affine32 KV4，5% 物理 Attention 读预算。主配置将页摘要省下的读量用于少量额外 K 页。32K 另有固定页数档，用于降低外存读量。
+
+**当前进度** PV32 UINT16 已通过 Qwen3 64K 独立非劣验收。单组读写 RTL 已通过定向联仿，正在交接 28 nm 整引擎综合。 [硬件说明](comrad-hardware-design.md) · [综合交接](../comrad_hw/README.md)
 
 ## 1. 论文主张
 
@@ -20,7 +22,7 @@
 
 ```mermaid
 flowchart LR
-    K["Post-RoPE K 写入页缓存"] --> S["P32 的 112 B Mean–Radius 摘要"]
+    K["Post-RoPE affine32 K"] --> S["S4 生成并写回 P32 的 112 B 摘要"]
     F["离线拟合的 96 维静态掩码"] --> S
     F --> Q["Query 取对应通道"]
     S --> R["Q8/Q24 评分与组内选页"]
@@ -40,6 +42,8 @@ QK/PV 读取全维 affine32 KV4。分配器先扣除摘要扫描与保护页的�
 - **验收**使用分离的拟合、校准和独立测试，质量按题配对并报告 95% bootstrap 区间。提质门槛为至少 +1 pp、区间下界大于零、每步读量增加至多 1% 且零超限。保质省读门槛为区间下界至少 −1 pp、每步少读至少 5%、主算术计数下降且零超限。主算术计数由融合通道更新、QK 和 PV 构成。 [冻结门槛](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/gqa_probe/round13_comrad.py) · [分项成本](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round13_comrad/cross_panel_quality_cost.csv)
 
 ## 3. 当前结果
+
+§3.1–3.4 使用浮点 Attention 后端比较摘要、预算和门控策略。§3.5–3.6 单独报告后端定点化的校准和独立验收。
 
 ### 3.1 5% 主比较
 
@@ -95,26 +99,33 @@ Round 11 用统一的 0.80 V 预留验证了省出的带宽有两种用法。每
 
 Round 14 在 A800 上用 **52 条校准提示**运行 112 B M 的浮点后端参考和两条定点候选。三条路线共享冻结掩码、5% 物理读上限、0.80 V 预留及 M 配额。定点候选接入 Light-A1 页评分归一化、INT8 Query 与 affine32 K4 的整数 QK、定点 logits 和 64-bin，以及带 V scale/ZP 的 PV。稠密 prefill 和模型投影沿用 BF16。 [Round 14 报告](https://github.com/JesterZwd/Sparse_attention/blob/99799861517860677c160b361a519b4e9053d4d6/results/round14_fixed_backend/README.md) · [定点参考实现](https://github.com/JesterZwd/Sparse_attention/blob/99799861517860677c160b361a519b4e9053d4d6/results/round14_fixed_backend/reproduction/fixed_backend.py)
 
-| 校准面板 | 提示数 | 浮点后端 M | UINT8 Block-Max | UINT16 |
-|---|---:|---:|---:|---:|
-| Qwen3 32K FWE | 8 | 91.67% | 91.67%（0.00 pp） | 91.67%（0.00 pp） |
-| Qwen3 32K Multi-Value | 16 | 92.19% | 93.75%（+1.56 pp） | 95.31%（+3.13 pp） |
-| Qwen3 64K Multi-Value | 12 | 95.83% | 93.75%（−2.08 pp） | 93.75%（−2.08 pp） |
-| Llama 3.1 32K Multi-Value | 16 | 79.69% | 75.00%（−4.69 pp） | 82.81%（+3.13 pp） |
+论文定点校准主表采用 PV16，与原始 280 个归档向量同档。PV32 + UINT16 的补正和独立证据见 §3.6。当前外存读 RTL 默认使用 PV32。
 
-两条路线编码的都是 PV 使用的 **softmax 归一化前指数权重 P**，PV 累加后再除以权重和。UINT8 为每个头、每个页单独取最大值定标，UINT16 在每个头内使用跨页统一尺度。校准同时改变了位宽与缩放方式。八个定点配置合计 **1,259,232 个组步**，物理读量零超限，logits 零饱和。两档在 Qwen3 64K 上的分差均略低于 **−2 pp** 校准门槛。Llama 32K 的 UINT16 分差区间为 **[−4.69, +10.94] pp**，目前将其作为优先验证的后端候选。 [校准分数、配对区间与成本](https://github.com/JesterZwd/Sparse_attention/blob/99799861517860677c160b361a519b4e9053d4d6/results/round14_fixed_backend/calibration_summary.csv)
+| 校准面板 | 指数表档位 | 提示数 | 浮点后端 M | UINT8 Block-Max | UINT16 |
+|---|---|---:|---:|---:|---:|
+| Qwen3 32K FWE | PV16 / A1 16 | 8 | 91.67% | 91.67%（0.00 pp） | 91.67%（0.00 pp） |
+| Qwen3 32K Multi-Value | PV16 / A1 16 | 16 | 92.19% | 93.75%（+1.56 pp） | 95.31%（+3.13 pp） |
+| Qwen3 64K Multi-Value | PV16 / A1 16 | 12 | 95.83% | 93.75%（−2.08 pp） | 93.75%（−2.08 pp） |
+| Llama 3.1 32K Multi-Value | PV16 / A1 16 | 16 | 79.69% | 75.00%（−4.69 pp） | 82.81%（+3.13 pp） |
 
-## 4. 主方案如何定型
+两条路线编码的都是 PV 使用的 **softmax 归一化前指数权重 P**，PV 累加后再除以权重和。UINT8 为每个头、每个页单独取最大值定标，UINT16 在每个头内使用跨页统一尺度。校准同时改变了位宽与缩放方式。八个定点配置合计 **1,259,232 个组步**，物理读量零超限，logits 零饱和。使用 16 项 PV 指数表时，两档在 Qwen3 64K 上均低于 **−2 pp** 校准门槛。Llama 32K 的原 UINT16 分差区间为 **[−4.69, +10.94] pp**。 [校准分数、配对区间与成本](https://github.com/JesterZwd/Sparse_attention/blob/99799861517860677c160b361a519b4e9053d4d6/results/round14_fixed_backend/calibration_summary.csv)
 
-| 阶段 | 关键证据 | 设计决定 |
-|---|---|---|
-| Round 8 | 相邻 Token 的固定 2→1 联合均值压缩将绝对输出误差 P99 从 4.624 推至 5.214。混合目录也抵消了部分 KV 省读。 | 保留原始页内 KV 表示与 64-bin 门控。 [报告](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round8_pagepack/report/checkpoint.md) |
-| Round 9 | Qwen3 32K、5% 下，144 B Mean6+Radius2 在 128 条独立提示上得 89.45%，同档 Quest 得 80.08%，分差 +9.38 pp、区间 [+5.66, +13.28] pp，每步读量仅差 0.51%。 | 确定 Mean–Radius 是有独立证据的摘要起点。 [报告](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round9_fused_scorer/report/checkpoint.md) |
-| Round 10 | 同取 24 页时，96 维贡献裁剪基本保留摘要排序质量。按 5% 分配时，可用摘要节省多读 K，独立官方分从 89.65% 到 92.97%。当时两路 V 预留不同。 | 将 112 B 推入统一预留的配对工作点实验。 [报告](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round10_summary_64k/checkpoint.md) |
-| Round 11 | 统一 0.80 V 预留后，32K B 相对 A 非劣且每步少读 14.45%。32K M 相对 A 提高 2.73 pp、每步少读 8.70%，64K M 提高 3.52 pp、每步少读 11.75%。32K C 的质量更高且模型时延上升。 | 冻结 M 为主工作点，B 为 32K 省读档，C 为质量优先对照。 [报告](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round11_workpoints/checkpoint.md) |
-| Round 12 | 80 维／96 B 的 32K 独立结果每步少读 7.99%，质量区间为 [−2.15, +0.59] pp。64K 校准下降 2.08 pp。 | 保留 96 维／112 B，窄摘要作为质量与读量权衡的消融。 [报告](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round12_frontend/checkpoint.md) |
-| Round 13 与 Llama 扩展 | 完成 Qwen3 64K 同批 Quest 对照、跨任务检验及 Llama 六档。Qwen2.5 的 K4 失效得到独立诊断。 | 将论文主结果集中在 5% 紧预算，7% 和 10% 用于展示质量曲线。 [结案](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round13_comrad/checkpoint.md) · [Llama](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round13_llama_budgets/README.md) |
-| Round 14 | 完成四个定点校准面板、280 个向量的 CPU 复算和 24 个整步的同域回放。两种 P 编码均未通过 Qwen3 64K 的质量点估计门槛。 | 后端先验证 UINT16 配置，冻结位宽前定位 64K 掉点。以同域和分域回放作为集成后的比较口径。 [报告](https://github.com/JesterZwd/Sparse_attention/blob/99799861517860677c160b361a519b4e9053d4d6/results/round14_fixed_backend/README.md) |
+在原 12 条 Qwen3 64K 校准提示上，PV 指数表增至 32 项后，UINT16 总命中从 **45/48 恢复到 46/48**，与浮点参考相同。固定 logits、掩码和 V 时，PV 输出的相对 L2 误差中位数从 0.314% 降至 0.181%。单独加密 A1 指数表也能恢复这批题的总分。后续独立验收采用 **原 A1 配置 + PV32 + UINT16**，沿用既有选页、门控和 P 编码。 [64K 掉分诊断](../comrad_hw/evidence/fixedpoint_64k_calibration.json) · [RTL 综合配置](comrad-hardware-design.md#96-时钟域与综合)
+
+### 3.6 Qwen3 64K 定点独立验收
+
+在 Round 13 冻结的 **64 条 Multi-Value 独立提示**上运行 PV32 + UINT16，以通过哈希和逐题账本核验的同批 112 B M 浮点结果为基线。验收要求配对 95% 区间下界至少 **−2 pp**，且组步零超限。原 12 条调参提示的结果见 §3.5。 [冻结协议](../comrad_hw/evidence/independent_protocol.json)
+
+| 同批 Qwen3 64K，5% 上限 | 官方分 | 全部命中 | MB／解码步 | GB／答案 | 组步超限 |
+|---|---:|---:|---:|---:|---:|
+| 112 B M 浮点后端 | 91.80% | 44/64 | 113.01 | 5.513 | 0 / 899,136 |
+| 112 B M 定点后端，PV32 + UINT16 | **93.75%** | **48/64** | 113.18 | 5.491 | 0 / 894,240 |
+
+官方分差为 **+1.95 pp**，95% 配对区间 **[−0.39, +4.30] pp**，7 胜、55 平、2 负。区间跨零，下界满足预设非劣门槛。定点路线每步读量增加 **0.15%**，平均生成长度由 49.78 降到 49.52 token，每答案读量减少 **0.40%**。此项定点质量证据覆盖 Qwen3 64K Multi-Value，其他登记面板留待需要扩展结论时执行。 [配对报告与逐题归档](../comrad_hw/evidence/fixedpoint_64k_paired.json)
+
+## 4. 采用的配置
+
+采用 96 维／112 B 的 Mean–Radius 摘要。80 维／96 B 的 32K 独立测试虽然再省 7.99% 读量，质量区间下界为 −2.15 pp，未满足原 −1 pp 门槛。64K 校准下降 2.08 pp。后端目标配置为 PV32 UINT16，前端页评分和门控保持各自的定点近似。 [宽度消融收据](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round12_frontend/checkpoint.md)
 
 ## 5. 硬件进展与证据层级
 
@@ -130,37 +141,14 @@ Round 14 在 A800 上用 **52 条校准提示**运行 112 B M 的浮点后端参
 
 上述时序为布线前 STA，两种映射均未达到 **1.25 ns** 目标。Round 9 单独的融合评分核在同吞吐下比双串行 Mean–Radius 的面积少 **30.60%**，门级切换计数少 **20.35%**。该核相对 Quest 小核面积多 **48.44%**。这两组比较对应不同模块边界。 [前端映射表](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round13_comrad/hardware/mapped_frontends.csv) · [评分小核对照](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round9_fused_scorer/report/checkpoint.md)
 
-### 5.2 同资源 Attention 回放
+### 5.2 整引擎 RTL 与 LPDDR5
 
-Qwen3 新增 32K 和 64K 各 5 个完整解码步，合并历史轨迹共 **24 个整步**。以相同 LPDDR 资源、64 lane、64 KiB 和有限 K 双缓冲建模，前端回填各自映射周期，后端采用 1.25 ns 的模型时基。K 双缓冲为两页、共 **4,864 B** 的纯 K 数据。 [回放假设](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round13_comrad/replay/replay_receipt.json) · [缓冲口径](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round8_pagepack/report/checkpoint.md)
+`r14_engine_top` 包含评分、页配额、整数 QK、门控、稀疏 PV、尾页摘要生成和 32 B 读写端口。32 在途、8 槽 V 预取的定向联仿覆盖满 64K 及预算回退，每组 512 项 Q12 与参考对拍。S4 输出的记录和写掩码也已逐字节对拍。 [完整硬件验证](comrad-hardware-design.md#102-当前回归结果)
 
-| 新增轨迹 | 样本数 | A 平均 | M 平均 | M 相对 A | M 峰值模型 SRAM |
-|---|---:|---:|---:|---:|---:|
-| 32K | 5 步 | 10.503 ms | 10.174 ms | **−3.13%** | 39,704 B |
-| 64K | 5 步 | 20.220 ms | 18.867 ms | **−6.69%** | 52,274 B |
+共享配置的两个 1024×86 位 SRAM 共 **21.50 KiB**。加入 S4 工作存储和 K 双缓冲后为 **30.94 KiB**。独立页评分 SRAM 增加 **12.25 KiB**，拆分配置通过了顺序组步联仿。 [存储账本](comrad-hardware-design.md#91-缓冲)
 
-四张时序和能耗 CSV 已用 CPU 重跑并逐字节核对。时序适用于抽样的 Attention 回放。Round 13 的能耗情景覆盖评分前端和 DRAM。前端实现证据目前来自 RTL 仿真和标准单元映射。 [回放结果](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round13_comrad/replay/step_timing_summary.csv) · [能耗口径](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round13_comrad/replay/replay_receipt.json) · [复跑核对](https://github.com/JesterZwd/Sparse_attention/blob/8f0ca65e121b087a1d0ebd98332a45ae75ddfe28/results/round13_comrad/reproduction/acceptance-replay.log)
+Qwen3 32K 和 64K 各以三个完整步进行混合读写回放。64K 的 112 B 配置串行组为 **18.108 ms/步**，同层扫描提前发起时为 **13.808 ms/步**。生产顶层的跨组启动仍待接入。 [层边界回放收据](../comrad_hw/evidence/lpddr5_replay_summary.json)
 
-### 5.3 同域时钟扫描
+## 6. 下一阶段
 
-Round 14 在全部 **24 个** Qwen3 整步上回放，32K 13 步，64K 11 步。两条路线在同域配置下采用相同逻辑周期，保留内存接口 CDC、接收缓冲及结果信用，移除评分器结果跨入后端的 CDC 延迟。
-
-| 时钟配置 | 32K A → M 平均时延 | M 相对 A | 64K A → M 平均时延 | M 相对 A |
-|---|---:|---:|---:|---:|
-| Round 13 分域参照 | 10.514 → 10.183 ms | −3.14% | 20.238 → 18.890 ms | −6.66% |
-| 共同 1.80 ns | 11.976 → 11.842 ms | −1.12% | 22.901 → 21.765 ms | −4.96% |
-| 共同 2.00 ns | 12.625 → 12.482 ms | −1.13% | 24.101 → 22.875 ms | −5.09% |
-
-两种共同周期下 M 的平均时延和 P95 均低于 A，两路的绝对平均时延均高于原分域投影。该结果来自历史地址轨迹和设定周期。完整引擎的可达频率、时钟域和接口 FIFO 规格仍需由集成后的时序与反压验证决定。 [同域回放汇总](https://github.com/JesterZwd/Sparse_attention/blob/99799861517860677c160b361a519b4e9053d4d6/results/round14_fixed_backend/clock/clock_summary.csv) · [回放假设与来源](https://github.com/JesterZwd/Sparse_attention/blob/99799861517860677c160b361a519b4e9053d4d6/results/round14_fixed_backend/clock/receipt.json)
-
-## 6. 当前阶段与后续验收
-
-### 6.1 后端位宽和质量归因
-
-1. **复用已经归档的激励。** 280 个向量已从输入在独立 NumPy 参考中逐位复算，覆盖 Light-A1、QK、64-bin、PV 和物理读量账本。采集轨迹没有自然回退，定向测试已覆盖安全前缀、保护页和已读 K 记账。原始激励保存在本地验收包，GitHub 收据保留逐向量 SHA256。 [向量验收](https://github.com/JesterZwd/Sparse_attention/blob/99799861517860677c160b361a519b4e9053d4d6/results/round14_fixed_backend/vector_acceptance.json) · [定向回退测试](https://github.com/JesterZwd/Sparse_attention/blob/99799861517860677c160b361a519b4e9053d4d6/results/round14_fixed_backend/reproduction/test_fixed_backend.py)
-2. **排查 Qwen3 64K 的质量掉点。** 在可配对的状态下逐级检查页排序、整数 QK、64-bin 保留集合和 PV。先用本地向量比较同 logits、同 mask 的 PV 输出，再按需要补采浮点参考的共同状态，定位逐题生成开始分叉的阶段。分开比较位宽与缩放策略，在同一缩放方式下评估 UINT8 和 UINT16。保留同一 M 配额和物理读上限。
-3. **验收候选后冻结格式。** 以 UINT16 为起始候选，在 64K 质量恢复到预设校准线内后，结合块内累加范围、无符号权重接入、归一化及实际服务间隔确认位宽。校准结果用于选型，论文定点质量需用事先冻结的独立评估验证。当前工作优先使用 CPU 做数值归因与离线验证，GPU 留给必要的闭环复测和新增共同状态采集。 [复现实验入口](https://github.com/JesterZwd/Sparse_attention/blob/99799861517860677c160b361a519b4e9053d4d6/results/round14_fixed_backend/README.md)
-
-### 6.2 完整引擎的时钟域与 PPA
-
-集成页摘要生成、前端 FIFO/信用、共享 logits、整数后端与 K 双缓冲。用已验收向量在 RTL 上验证逐级数值和地址账本，再以同工艺、同接口、同内存资源比较 A/M。根据完整 RTL 综合和布线后时序回填两种时钟域，用完整步的均值、P95、FIFO/SRAM 峰值与内存反压选择实现。同步补齐 SRAM 宏端口、端到端吞吐和功耗。 [现有同域与分域回放](https://github.com/JesterZwd/Sparse_attention/blob/99799861517860677c160b361a519b4e9053d4d6/results/round14_fixed_backend/clock/clock_summary.csv)
+28 nm 综合使用 PV32 UINT16、32 在途、8 槽 V 预取及共享 SRAM。工艺库、SRAM 宏、目标约束和后续物理验证以目标机为准。Llama 32K 的独立定点验收沿用登记的 64 条样本。 [28 nm 综合交接](../comrad_hw/README.md) · [独立面板协议](../comrad_hw/evidence/independent_protocol.json)

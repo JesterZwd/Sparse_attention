@@ -95,3 +95,9 @@ Trace 格式：`logits[H,T]` 为已缩放且有限的全有效历史 QK 分数�
 当前提示为固定随机种子的**自定义键值检索探索集**，不属于官方 RULER。短上下文冒烟和少量 16K Trace 用于发现实现问题、观察机制及生成后续假设，不能代替正式 RULER/LongBench 评价或直接放行 Gate 1。
 
 后续正式实验需要固定独立样本、量化方案、任务与 Gate 判据，在更多样本、层、步与全部 KV Groups 上复核，按 Prompt 配对估计不确定性；再依文档推进 A3-C/A4/A4-B。BF16 参考、不同 KV4 方案和闭环 Sparse Decode 应分别保留标签。RTL/PPA 只在文档要求的条件成立后启动。
+
+## CoMRAD hardware synthesis
+
+- [28 nm RTL handoff](comrad_hw/README.md)
+- [Hardware design](docs/comrad-hardware-design.md)
+- [Project overview and results](docs/comrad-project-status.md)

@@ -1,0 +1,47 @@
+{
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "tool_versions": {
+    "yosys": "Yosys 0.68+post (git sha1 UNKNOWN, Release, GNU /usr/local/bin/wrapped-cc/g++ 11.4.0)",
+    "abc": "======== ABC command line \"version\"\nUC Berkeley, ABC 1.01 (compiled 0 0)",
+    "sta": "unknown"
+  },
+  "period_ns": 1.25,
+  "io_delay_ns": 0,
+  "input_drive": "BUF_X1",
+  "output_load_ff": 5,
+  "reset_false_path": true,
+  "abc_strategy": "fast",
+  "designs": {
+    "r14_pv": {
+      "area_um2": 812499.394003,
+      "cells": 513701,
+      "setup_wns_ns": -0.397426337,
+      "critical_period_ns": 1.647426337,
+      "mapped_sha256": "926c8d08ea04e27a4b5c93d2812370c7bac00530112492cd87984253c63f7445",
+      "startpoint": "_1017365_",
+      "endpoint": "_1024080_",
+      "mapping_log": "/work/build/r14_pv_uint16_ablation/r14_pv/yosys.log",
+      "timing_sha256": "9fb348f0fd7b624d18fcfcc872685c419e769518d35603eb93082e08725138e4",
+      "sram_macros": {
+        "r14_sram_1p": 1
+      },
+      "sram_geometry": [
+        {
+          "addr_w": 11,
+          "depth": 1600,
+          "width": 84
+        }
+      ],
+      "pv_exp_steps": 32,
+      "pv_mode": "uint16",
+      "timing_scope": "logic paths only; no SRAM timing arcs",
+      "source_sha256": {
+        "rtl/r14_sram_1p.sv": "875671e1d9522563fcca37665d728614c90155e6fb9c8ab240bcdd5d6adeaab0",
+        "rtl/r14_pv_normalize.sv": "03fd493778ee26edc0935df84013d03609f739f65ff035efe4bdd3344c940059",
+        "rtl/r14_pv.sv": "35a8ddf6c86a1f9165d272685d528025fa9ad92e89705b474cc5d1b05b3fe8a8"
+      }
+    }
+  },
+  "failures": {},
+  "scope": "Pre-layout logic; listed SRAM macros have no area, power or timing model. Other small arrays are mapped to standard cells."
+}

@@ -1,0 +1,18 @@
+S4 logs: build/r14_s4_sim.8FbHhN
+build/r14_regression/vectors/s4/qwen3_32k
+S4 max publish cycles 512
+CHECKED 36 5 20
+PASS 36
+build/r14_regression/vectors/s4/qwen3_64k
+S4 max publish cycles 512
+CHECKED 65 4 16
+PASS 65
+build/r14_regression/vectors/s4/llama_32k
+S4 max publish cycles 512
+CHECKED 48 5 20
+PASS 48
+build/r14_regression/vectors/s4/ties_top_page
+S4 max publish cycles 512
+CHECKED 32 4 16
+PASS 32
+PASS S4_STATE two masks, 192 rows saved/restored, three restored publications
