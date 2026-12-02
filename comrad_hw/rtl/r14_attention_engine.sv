@@ -1,4 +1,4 @@
-// Scored-page to attention output for one P32/5% M group. External memory
+// Scored-page to attention output for one P32/5% group. External memory
 // provides ordered K records after each page request and one V response
 // per indexed token request.
 `default_nettype none
@@ -7,7 +7,8 @@ module r14_attention_engine #(
     parameter integer PV_EXP_FRAC_BITS = 4,
     parameter bit PV_ENABLE_UINT8 = 1'b1,
     parameter bit V_PREFETCH = 1'b0,
-    parameter bit A1_DEDICATED_SRAM = 1'b0
+    parameter bit A1_DEDICATED_SRAM = 1'b0,
+    parameter integer SUMMARY_CHANNELS = 96
 )(
     input wire clk, rst_n,
     input wire [16:0] history_tokens,
@@ -80,7 +81,7 @@ module r14_attention_engine #(
             outstanding_v <= 0;
     end
 
-    r14_page_plan allocator (
+    r14_page_plan #(.SUMMARY_CHANNELS(SUMMARY_CHANNELS)) allocator (
         .clk(clk), .rst_n(rst_n),
         .start_valid(q_scale_valid && backend_scale_ready), .start_ready(start_ready), .history_tokens(history_tokens),
         .quota_valid(), .quota_ready(1'b1), .selected_pages(), .safe_pages(safe_pages),

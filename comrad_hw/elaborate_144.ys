@@ -1,0 +1,8 @@
+read_slang -D R14_ENGINE_SRAM_BLACKBOX -G SUMMARY_CHANNELS=128 -G PV_EXP_FRAC_BITS=5 -G PV_ENABLE_UINT8=0 -G READ_WINDOW=32 -G V_PREFETCH_DEPTH=8 -G EARLY_SUMMARY_SCAN=1 -G TAIL_STATE_IO=0 -G A1_DEDICATED_SRAM=0 --top r14_engine_top rtl/fe/round12_coeff.sv rtl/fe/round12_frontend.sv rtl/fe/round12_gqa_core.sv rtl/fe/round13_frontend.sv rtl/fe/score_datapaths.sv rtl/r14_a1_norm.sv rtl/r14_attention_engine.sv rtl/r14_backend_top.sv rtl/r14_burst_attention.sv rtl/r14_burst_reader.sv rtl/r14_coef_unit.sv rtl/r14_engine_top.sv rtl/r14_hist_gate.sv rtl/r14_k_double_buffer.sv rtl/r14_page_plan.sv rtl/r14_pv.sv rtl/r14_pv_normalize.sv rtl/r14_qk_core.sv rtl/r14_sram_1p.sv rtl/r14_summary_attention.sv rtl/r14_summary_builder.sv rtl/r14_summary_writer.sv rtl/r14_topk.sv rtl/r14_v_prefetch.sv
+hierarchy -check -top r14_engine_top
+opt_clean
+check -assert
+select -assert-count 2 t:r14_sram_1rw_1024x86
+select -assert-count 1 t:r14_sram_1rw_128x235
+select -assert-count 1 t:r14_sram_1rw_128x165
+stat

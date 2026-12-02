@@ -7,7 +7,8 @@ module r14_burst_attention #(
     parameter bit PV_ENABLE_UINT8 = 1'b1,
     parameter integer READ_WINDOW = 1,
     parameter integer V_PREFETCH_DEPTH = 0,
-    parameter bit A1_DEDICATED_SRAM = 1'b0
+    parameter bit A1_DEDICATED_SRAM = 1'b0,
+    parameter integer SUMMARY_CHANNELS = 96
 )(
     input wire clk, rst_n,
     input wire [16:0] history_tokens,
@@ -53,7 +54,7 @@ module r14_burst_attention #(
     assign rd_valid = reader_rd_valid && cap_valid && !error;
 
     r14_burst_reader #(.ADDR_W(ADDR_W), .READ_WINDOW(READ_WINDOW),
-                       .V_PREFETCH_DEPTH(V_PREFETCH_DEPTH)) reader (
+                       .V_PREFETCH_DEPTH(V_PREFETCH_DEPTH), .SUMMARY_CHANNELS(SUMMARY_CHANNELS)) reader (
         .clk(clk), .rst_n(rst_n), .start(start_valid && start_ready), .history_tokens(history_tokens),
         .summary_base(summary_base), .k_base(k_base), .v_base(v_base),
         .summary_valid(summary_valid), .summary_ready(summary_ready), .summary_data(summary_data),
@@ -66,7 +67,8 @@ module r14_burst_attention #(
     );
 
     r14_summary_attention #(.PV_EXP_FRAC_BITS(PV_EXP_FRAC_BITS), .PV_ENABLE_UINT8(PV_ENABLE_UINT8),
-                           .V_PREFETCH(V_PREFETCH_DEPTH != 0), .A1_DEDICATED_SRAM(A1_DEDICATED_SRAM)) attention (
+                           .V_PREFETCH(V_PREFETCH_DEPTH != 0), .A1_DEDICATED_SRAM(A1_DEDICATED_SRAM),
+                           .SUMMARY_CHANNELS(SUMMARY_CHANNELS)) attention (
         .clk(clk), .rst_n(rst_n), .history_tokens(history_tokens), .bits16(bits16),
         .start_valid(start_valid), .start_ready(start_ready), .channel_mask(channel_mask),
         .q_scale(q_scale), .summary_gains(summary_gains), .q_valid(q_valid), .q_ready(q_ready), .q_data(q_data),

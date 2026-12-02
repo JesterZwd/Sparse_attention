@@ -151,4 +151,4 @@ Qwen3 32K 和 64K 各以三个完整步进行混合读写回放。64K 的 112 B 
 
 ## 6. 下一阶段
 
-28 nm 综合使用 PV32 UINT16、32 在途、8 槽 V 预取及共享 SRAM。工艺库、SRAM 宏、目标约束和后续物理验证以目标机为准。Llama 32K 的独立定点验收沿用登记的 64 条样本。 [28 nm 综合交接](../comrad_hw/README.md) · [独立面板协议](../comrad_hw/evidence/independent_protocol.json)
+28 nm 综合使用 PV32 UINT16、32 在途、8 槽 V 预取及共享 SRAM。112 B M 与 144 B 全维 A 通过同一个整引擎顶层的 `SUMMARY_CHANNELS` 参数分别展开。工艺库、SRAM 宏、目标约束和后续物理验证以目标机为准。Llama 32K 的独立定点验收沿用登记的 64 条样本。 [28 nm 综合交接](../comrad_hw/README.md) · [独立面板协议](../comrad_hw/evidence/independent_protocol.json)

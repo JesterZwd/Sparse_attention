@@ -1,4 +1,4 @@
-// One four-head CoMRAD M group. Accepts packed 112-byte summaries and
+// One four-head group. Accepts packed 112- or 144-byte summaries and
 // a common full-width Q8 Query. K/V use the record interface of the engine.
 `timescale 1ns/1ps
 `default_nettype none
@@ -6,7 +6,8 @@ module r14_summary_attention #(
     parameter integer PV_EXP_FRAC_BITS = 4,
     parameter bit PV_ENABLE_UINT8 = 1'b1,
     parameter bit V_PREFETCH = 1'b0,
-    parameter bit A1_DEDICATED_SRAM = 1'b0
+    parameter bit A1_DEDICATED_SRAM = 1'b0,
+    parameter integer SUMMARY_CHANNELS = 96
 )(
     input wire clk, rst_n,
     input wire [16:0] history_tokens,
@@ -46,10 +47,14 @@ module r14_summary_attention #(
     reg [2:0] state, q_beat;
     reg [127:0] mask;
     reg [1023:0] q_head [0:3];
-    reg [6:0] channel, kept;
+    localparam integer KEPT_W = $clog2(SUMMARY_CHANNELS+1);
+    reg [6:0] channel;
+    reg [KEPT_W-1:0] kept;
     reg [511:0] compact_beat;
     reg compact_valid;
-    reg [12:0] burst_count, last_burst;
+    localparam integer RECORD_HALVES = SUMMARY_CHANNELS/16 + 1;
+    localparam integer BURSTS_W = SUMMARY_CHANNELS == 128 ? 14 : 13;
+    reg [BURSTS_W-1:0] burst_count, last_burst;
     reg [10:0] last_page;
     reg [7:0] tail_count;
     reg done_reg;
@@ -64,7 +69,8 @@ module r14_summary_attention #(
     wire score_ok = score_tag <= {21'd0,last_page} && score_count == (last_score ? tail_count : 8'd32);
     wire final_burst = burst_count == last_burst;
     wire step_channel = state == GATHER && !compact_valid;
-    wire take_channel = step_channel && mask[0] && kept < 96;
+    wire keep_channel = SUMMARY_CHANNELS == 128 || mask[0];
+    wire take_channel = step_channel && keep_channel && kept < KEPT_W'(SUMMARY_CHANNELS);
 
     assign start_ready = state == IDLE && fe_start_ready && engine_start_ready;
     assign q_ready = state == QUERY && engine_q_ready;
@@ -90,7 +96,7 @@ module r14_summary_attention #(
                     kept <= 0;
                     mask <= channel_mask;
                     burst_count <= 0;
-                    last_burst <= 13'(((16'(pages)*7+1) >> 1)-1);
+                    last_burst <= BURSTS_W'(((16'(pages)*RECORD_HALVES+1) >> 1)-1);
                     last_page <= 11'(pages - 1'b1);
                     tail_count <= history_tokens[4:0] == 0 ? 8'd32 : {3'd0,history_tokens[4:0]};
                     state <= QUERY;
@@ -119,7 +125,9 @@ module r14_summary_attention #(
                         if (kept[3:0] == 4'd15)
                             compact_valid <= 1;
                     end
-                    if ((mask[0] && kept == 96) || (channel == 127 && kept + 7'(take_channel) != 96))
+                    if (SUMMARY_CHANNELS != 128 &&
+                        ((keep_channel && kept == KEPT_W'(SUMMARY_CHANNELS)) ||
+                         (channel == 127 && kept + KEPT_W'(take_channel) != KEPT_W'(SUMMARY_CHANNELS))))
                         state <= FAULT;
                     else if (channel == 127)
                         state <= SCAN;
@@ -141,7 +149,7 @@ module r14_summary_attention #(
         end
     end
 
-    r13_frontend #(.CHUNKS(6), .RECORD_SLOTS(4), .RESULT_CREDITS(3), .RX_DEPTH(16)) frontend (
+    r13_frontend #(.CHUNKS(SUMMARY_CHANNELS/16), .RECORD_SLOTS(4), .RESULT_CREDITS(3), .RX_DEPTH(16)) frontend (
         .clk(clk), .rst_n(rst_n),
         .query_begin_valid(start_valid && engine_start_ready && state == IDLE),
         .query_begin_ready(fe_start_ready), .query_scales(summary_gains),
@@ -153,7 +161,8 @@ module r14_summary_attention #(
     );
 
     r14_attention_engine #(.PV_EXP_FRAC_BITS(PV_EXP_FRAC_BITS), .PV_ENABLE_UINT8(PV_ENABLE_UINT8),
-                          .V_PREFETCH(V_PREFETCH), .A1_DEDICATED_SRAM(A1_DEDICATED_SRAM)) engine (
+                          .V_PREFETCH(V_PREFETCH), .A1_DEDICATED_SRAM(A1_DEDICATED_SRAM),
+                          .SUMMARY_CHANNELS(SUMMARY_CHANNELS)) engine (
         .clk(clk), .rst_n(rst_n), .history_tokens(history_tokens), .bits16(bits16),
         .q_scale_valid(start_valid && fe_start_ready && state == IDLE),
         .q_scale_ready(engine_start_ready), .q_scale(q_scale),

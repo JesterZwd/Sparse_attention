@@ -300,7 +300,8 @@ endmodule
 // Full pages and the final prefill tail publish, then every decode append
 // replaces that page's record until it seals. All channels are visited in order.
 module r14_summary_builder #(
-    parameter bit TAIL_STATE_IO = 1'b0
+    parameter bit TAIL_STATE_IO = 1'b0,
+    parameter integer SUMMARY_CHANNELS = 96
 )(
     input wire clk, rst_n,
     input wire begin_valid,
@@ -326,7 +327,7 @@ module r14_summary_builder #(
     output wire record_valid,
     input wire record_ready,
     output wire [10:0] record_page,
-    output wire [895:0] record_data,
+    output wire [8*(SUMMARY_CHANNELS+16)-1:0] record_data,
     output wire idle,
     output reg dirty, error
 );
@@ -342,7 +343,10 @@ module r14_summary_builder #(
     reg active, exhausted, saw_decode, token_prefill, publish, first_decode;
     reg [10:0] page;
     reg [5:0] count;
-    reg [6:0] channel, kept, lane, written;
+    localparam integer LANE_W = $clog2(SUMMARY_CHANNELS+1);
+    localparam [6:0] LAST_CHANNEL = 7'(SUMMARY_CHANNELS-1);
+    reg [6:0] channel, kept, written;
+    reg [LANE_W-1:0] lane;
     reg [127:0] mask;
     reg [511:0] codes;
     reg [63:0] scales;
@@ -363,7 +367,9 @@ module r14_summary_builder #(
     wire mean_negative = code_row[2*WIDTH];
     magnitude max_mean, max_radius;
     reg [15:0] sm, sr;
-    reg [767:0] packed_codes;
+    reg [8*SUMMARY_CHANNELS-1:0] packed_codes;
+    wire keep_channel = SUMMARY_CHANNELS == 128 || mask[channel];
+    wire mask_valid = SUMMARY_CHANNELS == 128 || $countones(channel_mask) == SUMMARY_CHANNELS;
 
     // Persist the canonical Decode state in 64 bits per retained channel.
     // Prefill's unfinished pair reduction lives only in the active session.
@@ -416,8 +422,8 @@ module r14_summary_builder #(
     magnitude dividend, divisor, quotient, mean;
     wire divide_valid;
     wire divide_start = state == MS_REQ || state == RS_REQ;
-    wire feed_mean = state == MEAN_STREAM && lane < 96;
-    wire feed_codes = state == CODE_STREAM && lane < 96;
+    wire feed_mean = state == MEAN_STREAM && lane < LANE_W'(SUMMARY_CHANNELS);
+    wire feed_codes = state == CODE_STREAM && lane < LANE_W'(SUMMARY_CHANNELS);
     reg mean_read_valid, code_read_valid;
     wire mean_valid, code_valid;
     wire [7:0] encoded_code;
@@ -507,16 +513,16 @@ module r14_summary_builder #(
     end
 
     wire restore_row_fire = restore_valid && restore_ready;
-    wire stats_write = (state == ACCUMULATE && mask[channel]) || restore_row_fire;
-    wire stats_read = (state == ACC_READ && mask[channel] && count != 0) || feed_mean || state == SAVE_READ;
-    r14_sram_1p #(.WIDTH(STATS_WIDTH), .DEPTH(96), .ADDR_W(7)) stats_bank (
+    wire stats_write = (state == ACCUMULATE && keep_channel) || restore_row_fire;
+    wire stats_read = (state == ACC_READ && keep_channel && count != 0) || feed_mean || state == SAVE_READ;
+    r14_sram_1p #(.WIDTH(STATS_WIDTH), .DEPTH(SUMMARY_CHANNELS), .ADDR_W(7)) stats_bank (
         .clk(clk), .en(stats_read || stats_write), .we(stats_write),
-        .addr(feed_mean || state == RESTORE || state == SAVE_READ ? lane : kept),
+        .addr(feed_mean || state == RESTORE || state == SAVE_READ ? lane[6:0] : kept),
         .d(restore_row_fire ? restore_row : updated_stats), .q(stats)
     );
-    r14_sram_1p #(.WIDTH(CODE_WIDTH), .DEPTH(96), .ADDR_W(7)) code_bank (
+    r14_sram_1p #(.WIDTH(CODE_WIDTH), .DEPTH(SUMMARY_CHANNELS), .ADDR_W(7)) code_bank (
         .clk(clk), .en(mean_valid || feed_codes), .we(mean_valid),
-        .addr(mean_valid ? written : lane), .d({mean_sign[2],mean,radius}), .q(code_row)
+        .addr(mean_valid ? written : lane[6:0]), .d({mean_sign[2],mean,radius}), .q(code_row)
     );
 
     integer g;
@@ -544,8 +550,8 @@ module r14_summary_builder #(
                     mask <= channel_mask;
                     page <= first_page;
                     count <= 0;
-                    active <= $countones(channel_mask) == 96;
-                    error <= $countones(channel_mask) != 96;
+                    active <= mask_valid;
+                    error <= !mask_valid;
                     dirty <= 0;
                     exhausted <= 0;
                     saw_decode <= 0;
@@ -553,7 +559,7 @@ module r14_summary_builder #(
                         count <= {1'b0,restore_count};
                         lane <= 0;
                         saw_decode <= 1;
-                        if (restore_count != 0 && $countones(channel_mask) == 96)
+                        if (restore_count != 0 && mask_valid)
                             state <= RESTORE;
                     end
                 end else if (save_valid && save_ready && count != 0) begin
@@ -578,7 +584,7 @@ module r14_summary_builder #(
                 ACCUMULATE: begin
                     codes <= codes >> 4;
                     channel <= channel + 1'b1;
-                    if (mask[channel])
+                    if (keep_channel)
                         kept <= kept + 1'b1;
                     if (channel == 127) begin
                         count <= count + 1'b1;
@@ -596,7 +602,7 @@ module r14_summary_builder #(
                         if (mean > max_mean) max_mean <= mean;
                         if (radius > max_radius) max_radius <= radius;
                         written <= written + 1'b1;
-                        if (written == 95)
+                        if (written == LAST_CHANNEL)
                             state <= MS_REQ;
                     end
                 end
@@ -617,7 +623,7 @@ module r14_summary_builder #(
                     if (code_valid) begin
                         packed_codes[8*written +: 8] <= encoded_code;
                         written <= written + 1'b1;
-                        if (written == 95)
+                        if (written == LAST_CHANNEL)
                             state <= OUTPUT_RECORD;
                     end
                 end
@@ -632,13 +638,13 @@ module r14_summary_builder #(
                 end
                 RESTORE: if (restore_row_fire) begin
                     lane <= lane + 1'b1;
-                    if (lane == 95)
+                    if (lane == LANE_W'(LAST_CHANNEL))
                         state <= WAIT_KEY;
                 end
                 SAVE_READ: state <= SAVE_ROW;
                 SAVE_ROW: if (save_row_ready) begin
                     lane <= lane + 1'b1;
-                    state <= lane == 95 ? WAIT_KEY : SAVE_READ;
+                    state <= lane == LANE_W'(LAST_CHANNEL) ? WAIT_KEY : SAVE_READ;
                 end
                 default: state <= WAIT_KEY;
             endcase

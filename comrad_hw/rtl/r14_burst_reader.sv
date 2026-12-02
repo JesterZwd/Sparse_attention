@@ -6,7 +6,8 @@
 module r14_burst_reader #(
     parameter integer ADDR_W = 27,
     parameter integer READ_WINDOW = 1,
-    parameter integer V_PREFETCH_DEPTH = 0
+    parameter integer V_PREFETCH_DEPTH = 0,
+    parameter integer SUMMARY_CHANNELS = 96
 )(
     input wire clk, rst_n,
     input wire start,
@@ -39,7 +40,9 @@ module r14_burst_reader #(
 );
     localparam [2:0] IDLE=0, SUMMARY=1, K_PAGE=2, V_TOKEN=3, V_OUT=4;
     reg [2:0] state;
-    reg [12:0] issue_index, retire_index, summary_bursts;
+    localparam integer RECORD_HALVES = SUMMARY_CHANNELS/16 + 1;
+    localparam integer BURSTS_W = SUMMARY_CHANNELS == 128 ? 14 : 13;
+    reg [BURSTS_W-1:0] issue_index, retire_index, summary_bursts;
     reg [ADDR_W-1:0] summary_addr, k_region, v_region, page_addr;
     reg [10:0] last_page;
     reg [5:0] tail_count, records;
@@ -57,28 +60,28 @@ module r14_burst_reader #(
     wire [11:0] pages = 12'((history_tokens + 17'd31) >> 5);
     wire [3:0] scale_blocks = 4'((7'(records) + 7'd3) >> 2);
     wire [2:0] zp_blocks = 3'((7'(records) + 7'd7) >> 3);
-    wire [12:0] metadata_bursts = 13'(scale_blocks) + 13'(zp_blocks);
+    wire [BURSTS_W-1:0] metadata_bursts = BURSTS_W'(scale_blocks) + BURSTS_W'(zp_blocks);
     wire [ADDR_W-1:0] scale_base = page_addr + (ADDR_W'(records) << 1);
     wire [ADDR_W-1:0] zp_base = scale_base + ADDR_W'(scale_blocks);
     wire [ADDR_W-1:0] code_addr = page_addr + (ADDR_W'(token) << 1);
     wire v_same_page = v_req_page == v_page_cache;
     wire v_scale_hit = scale_live && v_same_page && v_req_offset[4:2] == scale_index;
     wire v_zp_hit = zp_live && v_same_page && v_req_offset[4:3] == zp_index;
-    wire [12:0] v_meta = 13'(fetch_scale) + 13'(fetch_zp);
-    wire [12:0] phase_bursts = state == SUMMARY ? summary_bursts :
-        state == K_PAGE ? metadata_bursts + (13'(records) << 1) :
-        state == V_TOKEN ? v_meta + 13'd2 : 13'd0;
-    wire [12:0] outstanding = issue_index - retire_index;
+    wire [BURSTS_W-1:0] v_meta = BURSTS_W'(fetch_scale) + BURSTS_W'(fetch_zp);
+    wire [BURSTS_W-1:0] phase_bursts = state == SUMMARY ? summary_bursts :
+        state == K_PAGE ? metadata_bursts + (BURSTS_W'(records) << 1) :
+        state == V_TOKEN ? v_meta + BURSTS_W'(2) : '0;
+    wire [BURSTS_W-1:0] outstanding = issue_index - retire_index;
     wire response = rsp_valid && rsp_ready;
-    wire [12:0] k_code_index = retire_index - metadata_bursts;
-    wire [12:0] k_zp_index = retire_index - 13'(scale_blocks);
+    wire [BURSTS_W-1:0] k_code_index = retire_index - metadata_bursts;
+    wire [BURSTS_W-1:0] k_zp_index = retire_index - BURSTS_W'(scale_blocks);
 
     wire using_prefetch = V_PREFETCH_DEPTH != 0 && state == IDLE;
     wire prefetch_rd_valid, prefetch_rsp_ready, prefetch_token_ready, prefetch_valid;
     wire [ADDR_W-1:0] prefetch_addr;
     wire [607:0] prefetch_data;
     assign rd_valid = using_prefetch ? prefetch_rd_valid :
-        rst_n && issue_index < phase_bursts && outstanding < 13'(READ_WINDOW);
+        rst_n && issue_index < phase_bursts && outstanding < BURSTS_W'(READ_WINDOW);
     assign rsp_ready = using_prefetch ? prefetch_rsp_ready : rst_n && outstanding != 0 &&
         (state != SUMMARY || summary_ready) && (state != K_PAGE || !k_full);
     assign summary_valid = rst_n && state == SUMMARY && outstanding != 0 && rsp_valid;
@@ -122,7 +125,7 @@ module r14_burst_reader #(
             V_TOKEN: begin
                 if (fetch_scale && issue_index == 0)
                     rd_address = scale_base + ADDR_W'(token[4:2]);
-                else if (fetch_zp && issue_index == 13'(fetch_scale))
+                else if (fetch_zp && issue_index == BURSTS_W'(fetch_scale))
                     rd_address = zp_base + ADDR_W'(token[4:3]);
                 else
                     rd_address = code_addr + ADDR_W'(issue_index - v_meta);
@@ -156,7 +159,7 @@ module r14_burst_reader #(
                         summary_addr <= summary_base;
                         k_region <= k_base;
                         v_region <= v_base;
-                        summary_bursts <= 13'((16'(pages)*7+1) >> 1);
+                        summary_bursts <= BURSTS_W'((16'(pages)*RECORD_HALVES+1) >> 1);
                         last_page <= 11'(pages - 1'b1);
                         tail_count <= history_tokens[4:0] == 0 ? 6'd32 : {1'b0,history_tokens[4:0]};
                         issued_bursts <= 0;
@@ -183,7 +186,7 @@ module r14_burst_reader #(
                     state <= IDLE;
                 K_PAGE: begin
                     if (response) begin
-                        if (retire_index < 13'(scale_blocks))
+                        if (retire_index < BURSTS_W'(scale_blocks))
                             k_scales[retire_index[2:0]] <= rsp_data;
                         else if (retire_index < metadata_bursts)
                             k_zps[k_zp_index[1:0]] <= rsp_data;
@@ -206,7 +209,7 @@ module r14_burst_reader #(
                         v_scale_cache <= rsp_data;
                         scale_live <= 1;
                         scale_index <= token[4:2];
-                    end else if (fetch_zp && retire_index == 13'(fetch_scale)) begin
+                    end else if (fetch_zp && retire_index == BURSTS_W'(fetch_scale)) begin
                         v_zp_cache <= rsp_data;
                         zp_live <= 1;
                         zp_index <= token[4:3];

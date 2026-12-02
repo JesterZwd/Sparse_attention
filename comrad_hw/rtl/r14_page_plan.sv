@@ -1,7 +1,9 @@
-// P32 affine32 allocator for the 5% M workpoint. All traffic is in 32-byte bursts.
+// P32 affine32 allocator for the 5% A and M workpoints. All traffic is in 32-byte bursts.
 `default_nettype none
 `timescale 1ns/1ps
-module r14_page_plan (
+module r14_page_plan #(
+    parameter integer SUMMARY_CHANNELS = 96
+)(
     input wire clk, rst_n,
     input wire start_valid,
     output wire start_ready,
@@ -30,7 +32,7 @@ module r14_page_plan (
     reg [5:0] a_pages, c_pages, emitted, pin_count;
     reg [17:0] a_room, c_room;
     reg [17:0] safe_room;
-    reg [17:0] dense_cost, pin_cost, summary_cost_m, fixed_a, fixed_m;
+    reg [17:0] dense_cost, pin_cost, summary_cost, fixed_a, fixed_m;
     reg [17:0] spare_a, spare_m;
     reg [3:0] reserve_remainder;
 
@@ -48,9 +50,10 @@ module r14_page_plan (
     wire [17:0] summary_a = (18'(pages)*9+1'b1) >> 1;
     wire [17:0] summary_m = (18'(pages)*7+1'b1) >> 1;
     wire a_more = a_room >= OPTIONAL_COST && a_pages < pages;
-    wire c_more = c_room >= OPTIONAL_COST && c_pages < pages;
-    wire [5:0] selected = c_pages < a_pages + 7'd4 ? c_pages : a_pages + 6'd4;
-    wire [17:0] initial_cost = summary_cost_m + pin_cost + (18'(selected)-18'(pin_count))*PAGE_BURSTS;
+    wire c_more = SUMMARY_CHANNELS != 128 && c_room >= OPTIONAL_COST && c_pages < pages;
+    wire [5:0] selected = SUMMARY_CHANNELS == 128 ? a_pages :
+                          c_pages < a_pages + 7'd4 ? c_pages : a_pages + 6'd4;
+    wire [17:0] initial_cost = summary_cost + pin_cost + (18'(selected)-18'(pin_count))*PAGE_BURSTS;
     wire rank_is_pin = rank_page == 0 || {1'b0,rank_page} >= local_first;
     wire emitting_pin = emitted < pin_count;
 
@@ -81,7 +84,7 @@ module r14_page_plan (
             GEOMETRY: begin
                 dense_cost <= dense_bursts;
                 pin_cost <= pinned_v;
-                summary_cost_m <= summary_m;
+                summary_cost <= SUMMARY_CHANNELS == 128 ? summary_a : summary_m;
                 fixed_a <= summary_a + (pinned_v << 1);
                 fixed_m <= summary_m + (pinned_v << 1);
                 pin_count <= pins;
