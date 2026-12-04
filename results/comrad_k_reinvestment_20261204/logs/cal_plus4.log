@@ -1,0 +1,17 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.24s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.05it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.20it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.76it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.41it/s]
+llama_32k comrad_shortlist2_kplus4 5% calibration 1/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 2/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 3/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 4/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 5/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 6/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 7/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 8/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 9/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 10/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 11/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 12/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 13/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 14/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 15/16
+llama_32k comrad_shortlist2_kplus4 5% calibration 16/16

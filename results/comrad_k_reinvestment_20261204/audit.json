@@ -1,0 +1,41 @@
+{
+  "completed_at": "2026-12-04T23:32:50+08:00",
+  "selected_extra_pages": 8,
+  "transfer_tar_sha256": "3bf9c04706ce4b7b8314abc0b647f0ca62c21971b665af231e6f9383a7d76ebc",
+  "total_receipts": 112,
+  "total_kv_group_steps": 1189120,
+  "jobs": {
+    "cal_plus0": {
+      "receipts": 16,
+      "completed_at": "2026-12-04T23:08:57+08:00",
+      "kv_group_steps": 210176,
+      "physical_read_bytes": 32114021312,
+      "over_budget_group_steps": 0,
+      "fallback_group_steps": 0
+    },
+    "cal_plus4": {
+      "receipts": 16,
+      "completed_at": "2026-12-04T23:13:22+08:00",
+      "kv_group_steps": 182784,
+      "physical_read_bytes": 29121954976,
+      "over_budget_group_steps": 0,
+      "fallback_group_steps": 0
+    },
+    "cal_plus8": {
+      "receipts": 16,
+      "completed_at": "2026-12-04T23:17:29+08:00",
+      "kv_group_steps": 160000,
+      "physical_read_bytes": 26527244800,
+      "over_budget_group_steps": 0,
+      "fallback_group_steps": 0
+    },
+    "test_selected": {
+      "receipts": 64,
+      "completed_at": "2026-12-04T23:32:50+08:00",
+      "kv_group_steps": 636160,
+      "physical_read_bytes": 105677778176,
+      "over_budget_group_steps": 0,
+      "fallback_group_steps": 0
+    }
+  }
+}
