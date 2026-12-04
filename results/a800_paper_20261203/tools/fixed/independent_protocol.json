@@ -1,0 +1,95 @@
+{
+  "split": "test",
+  "status": "registered_before_fixed_point_test",
+  "prior_use": "Published Round 13 algorithm test panels. Independent of the Round 14 fixed-point tuning split.",
+  "routes": [
+    "reference",
+    "uint16"
+  ],
+  "reference": "112 B M with float backend",
+  "primary_candidate": "112 B M with fixed A1, integer QK, fixed 64-bin and 32-entry PV exponent LUT with UINT16 P",
+  "noninferiority_margin_pp": -2.0,
+  "bootstrap_seed": 20261130,
+  "bootstrap_repetitions": 10000,
+  "confidence": 0.95,
+  "policy": {
+    "name": "M",
+    "method": "mr96_score",
+    "extra_pages": 4,
+    "page": 32,
+    "budget": 5,
+    "v_reserve": 0.8
+  },
+  "panels": {
+    "qwen3_64k_multivalue": {
+      "context": 65536,
+      "prompts": 64,
+      "data": "results/round12_frontend/data/64k",
+      "manifest_sha256": "c8eab40c08771b7e7800e7c72b123c67280eb19cba8c25e56d3de89bd31aa437",
+      "mask": "results/round10_summary_64k/channels.json",
+      "mask_sha256": "b919a5fc7e9a815f5d1b01837800a5eee708e98e43c4db02d018fd8bcafd40be",
+      "weight_sha256": {
+        "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+        "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+        "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+        "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "published_receipt": "results/round13_comrad/qwen3_64k_multivalue/test/config.json",
+      "published_receipt_sha256": "685478b738b21784cd3b8d64a500b62bfd8a8a3406164d1cc95a02cbf776c368"
+    },
+    "qwen3_32k_fwe": {
+      "context": 32768,
+      "prompts": 64,
+      "data": "results/round13_comrad/data/qwen3_32k_fwe",
+      "manifest_sha256": "de82e115ca99216391075cc54f8fe215273a6fcecab2e9a501e2ec586a7be89a",
+      "mask": "results/round10_summary_64k/channels.json",
+      "mask_sha256": "b919a5fc7e9a815f5d1b01837800a5eee708e98e43c4db02d018fd8bcafd40be",
+      "weight_sha256": {
+        "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+        "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+        "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+        "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "published_receipt": "results/round13_comrad/qwen3_32k_fwe/test/config.json",
+      "published_receipt_sha256": "a391603c0071ad1cfe190cbdcd6b3c453af934de9d71b6f1f5ffc2ad8a089efd"
+    },
+    "llama_32k": {
+      "context": 32768,
+      "prompts": 64,
+      "data": "results/round13_llama_budgets/data/32k",
+      "manifest_sha256": "0e906ba05ec3c8f456259d0a788196afbe0bf7836c961477d20e2f7d41267713",
+      "mask": "results/round13_llama_budgets/channels.json",
+      "mask_sha256": "30f05fb5d3eafd29ef9c9ad9c727b9ff6136792f624e5913310b669d0bac9552",
+      "weight_sha256": {
+        "config.json": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e",
+        "model-00001-of-00004.safetensors": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+        "model-00002-of-00004.safetensors": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+        "model-00003-of-00004.safetensors": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+        "model-00004-of-00004.safetensors": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+        "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4"
+      },
+      "published_receipt": "results/round13_llama_budgets/32k/test/config.json",
+      "published_receipt_sha256": "f4132a364e462d5f16f93db6d02ecec360db4981c30d67d858c90d9dc7eb9d90"
+    },
+    "llama_64k": {
+      "context": 65536,
+      "prompts": 64,
+      "data": "results/round13_llama_budgets/data/64k",
+      "manifest_sha256": "3385f4207c67c03ebc8c60cc3b72b468b9a920b22a6ff98aa7c5e82542cc40c4",
+      "mask": "results/round13_llama_budgets/channels.json",
+      "mask_sha256": "30f05fb5d3eafd29ef9c9ad9c727b9ff6136792f624e5913310b669d0bac9552",
+      "weight_sha256": {
+        "config.json": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e",
+        "model-00001-of-00004.safetensors": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+        "model-00002-of-00004.safetensors": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+        "model-00003-of-00004.safetensors": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+        "model-00004-of-00004.safetensors": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+        "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4"
+      },
+      "published_receipt": "results/round13_llama_budgets/64k/test/config.json",
+      "published_receipt_sha256": "13fb3c6e9d2981ffa758bcf29b5c079eb955d448723d75435e40765019762aca"
+    }
+  }
+}

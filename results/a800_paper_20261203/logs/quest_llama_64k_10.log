@@ -1,0 +1,68 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.25s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.01s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.59it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.29it/s]
+llama_64k quest_int4_full calibration 1/2
+llama_64k quest_int4_full calibration 2/2
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.25s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.00s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.31it/s]
+llama_64k quest_int4_full test 1/64
+llama_64k quest_int4_full test 2/64
+llama_64k quest_int4_full test 3/64
+llama_64k quest_int4_full test 4/64
+llama_64k quest_int4_full test 5/64
+llama_64k quest_int4_full test 6/64
+llama_64k quest_int4_full test 7/64
+llama_64k quest_int4_full test 8/64
+llama_64k quest_int4_full test 9/64
+llama_64k quest_int4_full test 10/64
+llama_64k quest_int4_full test 11/64
+llama_64k quest_int4_full test 12/64
+llama_64k quest_int4_full test 13/64
+llama_64k quest_int4_full test 14/64
+llama_64k quest_int4_full test 15/64
+llama_64k quest_int4_full test 16/64
+llama_64k quest_int4_full test 17/64
+llama_64k quest_int4_full test 18/64
+llama_64k quest_int4_full test 19/64
+llama_64k quest_int4_full test 20/64
+llama_64k quest_int4_full test 21/64
+llama_64k quest_int4_full test 22/64
+llama_64k quest_int4_full test 23/64
+llama_64k quest_int4_full test 24/64
+llama_64k quest_int4_full test 25/64
+llama_64k quest_int4_full test 26/64
+llama_64k quest_int4_full test 27/64
+llama_64k quest_int4_full test 28/64
+llama_64k quest_int4_full test 29/64
+llama_64k quest_int4_full test 30/64
+llama_64k quest_int4_full test 31/64
+llama_64k quest_int4_full test 32/64
+llama_64k quest_int4_full test 33/64
+llama_64k quest_int4_full test 34/64
+llama_64k quest_int4_full test 35/64
+llama_64k quest_int4_full test 36/64
+llama_64k quest_int4_full test 37/64
+llama_64k quest_int4_full test 38/64
+llama_64k quest_int4_full test 39/64
+llama_64k quest_int4_full test 40/64
+llama_64k quest_int4_full test 41/64
+llama_64k quest_int4_full test 42/64
+llama_64k quest_int4_full test 43/64
+llama_64k quest_int4_full test 44/64
+llama_64k quest_int4_full test 45/64
+llama_64k quest_int4_full test 46/64
+llama_64k quest_int4_full test 47/64
+llama_64k quest_int4_full test 48/64
+llama_64k quest_int4_full test 49/64
+llama_64k quest_int4_full test 50/64
+llama_64k quest_int4_full test 51/64
+llama_64k quest_int4_full test 52/64
+llama_64k quest_int4_full test 53/64
+llama_64k quest_int4_full test 54/64
+llama_64k quest_int4_full test 55/64
+llama_64k quest_int4_full test 56/64
+llama_64k quest_int4_full test 57/64
+llama_64k quest_int4_full test 58/64
+llama_64k quest_int4_full test 59/64
+llama_64k quest_int4_full test 60/64
+llama_64k quest_int4_full test 61/64
+llama_64k quest_int4_full test 62/64
+llama_64k quest_int4_full test 63/64
+llama_64k quest_int4_full test 64/64

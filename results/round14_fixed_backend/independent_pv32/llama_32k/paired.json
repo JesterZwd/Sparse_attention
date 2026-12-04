@@ -1,0 +1,42 @@
+{
+  "panel": "llama_32k",
+  "prompts": 64,
+  "reference": {
+    "official_score_pct": 74.609375,
+    "complete_correct": 23,
+    "generated_tokens": 2343,
+    "bytes_per_decode": 51767612.93900834,
+    "bytes_per_answer": 1843412342.0,
+    "group_steps": 583424,
+    "over_budget_group_steps": 0,
+    "logit_saturations": 0
+  },
+  "uint16": {
+    "official_score_pct": 73.828125,
+    "complete_correct": 21,
+    "generated_tokens": 2534,
+    "bytes_per_decode": 51765712.24615385,
+    "bytes_per_answer": 1997832957.0,
+    "group_steps": 632320,
+    "over_budget_group_steps": 0,
+    "logit_saturations": 0
+  },
+  "delta_pp": -0.78125,
+  "ci95_pp": [
+    -3.515625,
+    1.953125
+  ],
+  "margin_pp": -2.0,
+  "passes_noninferiority": false,
+  "reference_source": {
+    "config_sha256": "f4132a364e462d5f16f93db6d02ecec360db4981c30d67d858c90d9dc7eb9d90",
+    "completion_sha256": "49e8babead94ab0a348b506bc87309e7501dde8de61c65be3a459540ecfe2759",
+    "predictions_sha256": "af8676a2a2f6c6aa83086b449d216eb007fbacdae47ef838ad02b7bac4887872",
+    "path": "results/round13_llama_budgets/32k/test/config.json",
+    "gpu": "NVIDIA A800-SXM4-80GB",
+    "torch": "2.5.1+cu124"
+  },
+  "candidate_config_sha256": "21f8060a54c24483b9477191b96205b6f506bccd3183b870553f0fb5b3b42483",
+  "candidate_predictions_sha256": "5db160d34503ed858bac2597b86d37b4824b7bae7a1e19de35872516e5cf0bc7",
+  "protocol_sha256": "730edc7128c5897eb19431a2c2b9774ca618dd60de1625e2d6b4827480a88af8"
+}

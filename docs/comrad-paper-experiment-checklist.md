@@ -2,14 +2,14 @@
 
 **算力分工。** 新增的完整生成实验和 PV32 + UINT16 软件定点闭环集中在 A800 80 GB。开始计费前，在本地完成算法接入、小张量对拍、索引读量下限核算、冻结输入核验与归档复算。RTL 仿真、LPDDR5 轨迹回放和 28 nm 综合分别使用本地 CPU／EDA 环境。A800 产生的是模型分数、地址账本和必要的数值向量。
 
-**论文优先级。** P0 并行推进同边界 28 nm 引擎 PPA、跨基线 LPDDR5 回放、Llama 32K 定点独立验收及 5% 算法核心对比。P1 补 Llama 预算曲线与有必要的宽度消融。P2 保留完整外部矩阵的其余单元。正文按六页篇幅规划，2027 年投稿日期和页数以正式 CFP 为准。 [GLSVLSI 2026 往届要求](https://www.glsvlsi.org/)
+**论文优先级。** P0 并行推进同边界 28 nm 引擎 PPA、跨基线 LPDDR5 回放，并将已归档的定点独立验收与 5% 算法核心对比纳入论文。P1 补 Llama 预算曲线与有必要的宽度消融。P2 保留完整外部矩阵的其余单元。正文按六页篇幅规划，2027 年投稿日期和页数以正式 CFP 为准。 [GLSVLSI 2026 往届要求](https://www.glsvlsi.org/)
 
 ## 1. 开机前准备
 
 - [ ] 给 **QUEST、Twilight、LServe、SnapKV、Loki** 分配独立配置和结果目录，记录原实现版本、选取逻辑和 KV4 适配差异。现有受控 `INT4 QUEST + shared 64-bin` 保留为独立对照。先用同一小输入核对各方法自身的选择结果，再接入共同的生成与计账入口。
 - [ ] 固定 Qwen3-4B 和 Llama-3.1-8B-Instruct 的权重、tokenizer、题目与模板哈希。每个模型／任务／长度的比较共用独立题集、生成限制、评分脚本与 Dense KV4 分母。CoMRAD 沿用归档掩码和配额规则。方法参数用分离的校准题冻结。
 - [ ] 核对索引与必读数据在 5%、7%、10% 下的可行性。按 32 B 物理事务计入索引、选择元数据、K、V 的实际读取与必要重读，写入另列。LServe 记录刷新步和复用步，SnapKV 计观察窗口和解码追加的 KV，Loki 计低维扫描及选中后的完整 KV 访问。初次扫描已超过硬预算的配置记录分析或可复跑的地址证据，标为该预算不可行。
-- [ ] 校验历史逐题 ID、配置、读账本和输入哈希，标记可复用单元。相同任务和长度的不同批次保持各自配对关系。完成新方法的小张量核验与基本账本检查后，再上 A800 验收长输入显存和每题耗时。 [项目数据通路与实验口径](comrad-project-status.md#2-数据通路与实验口径)
+- [ ] 校验历史逐题 ID、配置、读账本和输入哈希，标记可复用单元。相同任务和长度的不同批次保持各自配对关系。完成新方法的小张量核验与基本账本检查后，再上 A800 验收长输入显存和每题耗时。 [统一协议与文献指标](comrad-project-status.md#2-数据通路与实验口径)
 
 满页 Dense KV4 为 **152 B／历史 token／KV 组**，三档额度分别为 **7.60、10.64、15.20 B／token**。下列数值用于筛可行配置，随后用实际布局、有效尾页和保护页的地址账本核实。
 
@@ -37,20 +37,45 @@
 | FWE／Qwen3-4B | 32K，5% | 冻结的 64 题 | **P0** 补三条动态基线。四路参考已复算。 [FWE 归档](https://github.com/JesterZwd/Sparse_attention/blob/577feffaa85e2b1256f8a28e735a1fd1121ed719/results/round13_comrad/qwen3_32k_fwe/test/quality_cost.csv) |
 | LongBench v2／Qwen3-4B | 16K–32K，5% | 冻结的 64 题，六个领域 | **P0** 补三条动态基线。四路参考已复算，另报 Dense KV4 答对题目的保留率及分母。 [LongBench v2 归档](https://github.com/JesterZwd/Sparse_attention/blob/577feffaa85e2b1256f8a28e735a1fd1121ed719/results/round13_comrad/qwen3_longbench_v2/test/quality_cost.csv) |
 
-**执行顺序。** Llama 32K 定点验收见 §4，可以先用 A800 开跑。外部方法先在 Llama 32K Multi-Value 的校准题上冒烟，再填五个 **5%** 共同面板。P0 正式外部生成最多 **5 个面板 × 3 条动态基线，共 15 个方法条件**，另有 Loki 的 CPU 可行性检查。Loki 在代表性 Llama 面板上有可行的冻结配置时再做 P1 生成。原 70 个方法条件保留为可扩展上限。中断后按方法、题集和预算的逐题收据续跑，独立集只用于正式评估。
+**原排队顺序。** Llama 32K 定点验收已完成，见 §4。外部方法先在 Llama 32K Multi-Value 的校准题上冒烟，再填五个 **5%** 共同面板。P0 正式外部生成最多 **5 个面板 × 3 条动态基线，共 15 个方法条件**，另有 Loki 的 CPU 可行性检查。Loki 在代表性 Llama 面板上有可行的冻结配置时再做 P1 生成。原 70 个方法条件保留为可扩展上限。中断后按方法、题集和预算的逐题收据续跑，独立集只用于正式评估。
 
 **每个条件保存。** 配置及精确版本、题目 ID 和逐题收据、官方分和同题配对 95% 区间、索引／元数据／K／V／总读量、每步和每答案读量、实际读量占 Dense 的比例、保留 token 比例、峰值 KV 与索引驻留字节、超限组步数、输出长度及截断。主图同时画物理读量组成和质量–总读量曲线。在相同题集和预算下比较各方法，并保留超限或不可行的原始证据。
 
+**当前进度。** 5% 整页 INT4 QUEST 已完成五个同题面板，每组 64 题。逐题收据、权重与输入回执、配对区间及 5,362,784 个组步的零超限账本已核验并归档。CoMRAD 在三组 Multi-Value 上提高 10.55–27.34 pp，五组每步少读 13.04%–20.65%。FWE 与 LongBench v2 的质量差区间跨零。 [五组质量与读量汇总](../results/quest_int4_full/quality_cost_5pct.csv) · [整页 QUEST 复跑脚本](../results/a800_paper_20261203/tools/run_quest_full.py)
+
+**Twilight 补测已验收。** Llama-3.1-8B 32K Multi-Value 的 5% 面板完成 2 条校准和 64 条冻结独立题。Twilight KV4 适配得分 52.73%，每步读 54.98 MB，其中摘要 37.22 MB。相对整页 INT4 QUEST 的配对分差为 +5.47 pp，95% 区间 [−0.39, +11.33] pp。CoMRAD 得分 74.61%，每步读 51.77 MB，其中摘要 28.86 MB。CoMRAD 相对 Twilight 的配对分差为 +21.88 pp，95% 区间 [+14.45, +29.69] pp。 [测试配置](../results/twilight_quest_int4_kv4/llama_32k/5pct/test/config.json) · [读量汇总](../results/twilight_quest_int4_kv4/llama_32k/5pct/test/summary.json) · [配对报告](../results/twilight_quest_int4_kv4/llama_32k/5pct/test/paired.json)
+
+Twilight 使用 Llama 的 `p=0.95`，计入 144 B INT4 QUEST 摘要、候选 K 和实际 V 并集，并复用候选 K4 logits。小张量对拍覆盖逐头 Top-p、GQA 的 V 并集、保护尾页与 32 B 地址账本。独立测试有 3,117 个组步触发读 V 前的预算裁剪，占 0.229%。裁剪后 1,360,896 个组步零超限。 [运行脚本](../results/a800_paper_20261203/tools/run_twilight_kv4.py) · [后台队列](../results/a800_paper_20261203/tools/run_twilight_llama32k.sh) · [监控脚本](../results/a800_paper_20261203/tools/monitor_twilight_llama32k.sh)
+
+### A800 后台队列
+
+21 项已全部完成并归档。已核对 1,408 个独立集逐题收据、1,536 条新预测和 21,202,912 个零超限组步，并复算 450 项同题配对统计。 [验收报告](../results/a800_paper_20261203/验收报告.md) · [任务清单](../results/a800_paper_20261203/paper_a800_jobs.tsv) · [队列脚本](../results/a800_paper_20261203/tools/run_paper_a800_queue.sh)
+
+| 队列 | 补测内容 |
+|---|---|
+| 主队列，14 个任务 | Twilight 剩余四个 5% 面板。Llama 32K／64K 的整页 INT4 QUEST 和 Twilight 各补 7%／10%。PV32 + UINT16 补 Qwen3 32K FWE、Llama 64K。没有独立校准分割的 Qwen3 64K MV 和 LongBench v2 使用前序面板冻结的 `p=0.95`。 |
+| SnapKV，1 个任务 | Llama 32K 5%，32-token 观察窗口与 5 点平均池化，共享 GQA 按组计账，单列 prefill 选取及重排开销。 |
+| 选择器，5 个任务 | LServe P64／P16 选择器在 Llama 32K／64K 补 7%／10%。Loki rank-16 私有 INT4 索引补 Llama 32K 10%，先用独立拟合题生成 PCA。 |
+| 宽度，1 个任务 | Round 12 Qwen3 32K 的 128 题补 144 B／80 B 两端，复用同初选配额的 112 B／96 B。已核对题档 SHA256、顺序实例 ID、掩码、源码哈希和已发布逐题预测。当前数据清单封装哈希与旧版不同，结果配置同时记录两版哈希。 |
+
+LServe 的 P64／P16 刷新索引在 32K 要读 294,912 B／KV 组，超过 5% 的 249,024 B 物理额度。Loki 的私有 rank-16 索引含 FP16 尺度和零点，在 32K 要读 360,448 B，超过 5% 与 7% 的额度。LServe 以页选择器适配的身份报告，按原版的四步周期复用，在每个 KV 组使用检索选择器。 [32 B 读量核算](../results/physical_read_floors.json) · [核算脚本](../results/a800_paper_20261203/tools/report_paper_read_floors.py)
+
+在仓库根目录运行以下命令可查看已归档的 21 项任务状态。 [GPU 复跑说明](../results/a800_paper_20261203/README.md)
+
+```bash
+bash results/a800_paper_20261203/monitor_paper_a800_queue.sh --once
+```
+
+Qwen3 32K Multi-Value 外部基线及 Qwen3 的 7%／10% 扩展仍按上表的 P2 条件处理。当前 Qwen3 的 7%／10% 工作点缺少与主表同题的完整内部对照。
+
 ## 4. P0，A800 定点独立验收
 
-定点命令使用工作站的 `CoMRAD_round14/` 执行包，并通过 `--repo` 指向包含冻结数据的本仓库工作副本。
-
-- [ ] **Llama-3.1-8B，32K Multi-Value，5%，64 题。** 只跑 CoMRAD 的 **PV32 + UINT16**，复用逐题同源的归档浮点 CoMRAD。用 `report_archived_reference.py --panel llama_32k --preflight` 核对参考，再运行 `run_independent.py --panel llama_32k --route uint16`。候选完成后用 `report_archived_reference.py --panel llama_32k` 生成配对报告。三条命令使用同一 `--repo` 和 `--output`。按已登记的 **95% 配对区间下界 ≥ −2 pp、零预算超限**判定，保留 `paired.json`、配置、逐题与读量账本。外部基线若还在准备，可先执行本项。
+- [x] **Llama-3.1-8B，32K Multi-Value，5%，64 题**已运行并核验。PV32 + UINT16 得分 73.83%，同题浮点 CoMRAD 为 74.61%。分差 −0.78 pp，95% 配对区间 [−3.52, +1.95] pp，632,320 个定点组步零超限，**未达到 −2 pp 非劣门槛**。原流程依次执行 `report_archived_reference.py --preflight`、`run_independent.py --route uint16` 和 `report_archived_reference.py`，统一使用 `--panel llama_32k`、`--repo` 与 `--output`。 [配对报告](../results/round14_fixed_backend/independent_pv32/llama_32k/paired.json)
 - [x] **Qwen3 64K Multi-Value，5%，64 题**已完成定点验收，可以复用。 [归档结果](../comrad_hw/evidence/fixedpoint_64k_paired.json)
-- [ ] **按需追加**登记的 Qwen3 32K FWE 或 Llama 64K Multi-Value 定点验收。需要进一步覆盖任务类型时优先 FWE，需要扩展长上下文定点主张时优先 Llama 64K。 [原登记协议](../comrad_hw/evidence/independent_protocol.json)
+- [x] **Qwen3 32K FWE 与 Llama 64K Multi-Value 定点验收**均已生成并核对。FWE 分差 +0.52 pp，95% 配对区间 [0.00, +1.56] pp，达到 −2 pp 非劣门槛。Llama 64K 分差 −2.34 pp，区间 [−7.81, +2.73] pp，未达到门槛。 [FWE 配对](../results/a800_paper_20261203/results/pv32_uint16/qwen3_32k_fwe.archived-reference.paired.json) · [Llama 64K 配对](../results/a800_paper_20261203/results/pv32_uint16/llama_64k.archived-reference.paired.json)
 
 ## 5. P1，按需补通道剪枝消融
 
 - [ ] **先用 CPU 整理已有宽度证据。** 基准为 128／96／80／64 维，对应 144／112／96／80 B。归档已有 32K 同 K 的 **112 B 对 96 B 独立生成**、80 B 小样本校准和共同状态分析。保留不同证据层级。单列同宽度的贡献排序与 K 幅值排序结果，用于界定排序指标本身的证据。 [Round 12 扫描](https://github.com/JesterZwd/Sparse_attention/blob/577feffaa85e2b1256f8a28e735a1fd1121ed719/results/round12_frontend/checkpoint.md) · [Round 10 同宽度对照](https://github.com/JesterZwd/Sparse_attention/blob/577feffaa85e2b1256f8a28e735a1fd1121ed719/results/round10_summary_64k/checkpoint.md)
-- [ ] **若需要四档同批独立生成曲线，在 A800 只补一个面板。** 优先用 Round 12 冻结的 Qwen3 32K Multi-Value 128 题、5%，保持同一有效初选 K 配额、Mean6+Radius2 和门控。核验 112 B／96 B 已有结果能否直接复用，原则上仅新增同配额 144 B／80 B 两档。各宽度使用同一离线贡献排名截取。报告质量区间、摘要读量和总读量，额外 K 页回投另用已有配额消融。
+- [x] **完成四档同初选 K 配额消融。** Round 12 Qwen3 32K Multi-Value 的冻结 128 题补测 144 B／80 B，复用同题 112 B／96 B。80 B 相对 112 B 每步少读约 16.0%，分差 −0.20 pp，95% 区间 [−2.34, +1.95] pp。144 B 有 24.50% 的组步采用安全前缀回退。 [宽度 CSV](../results/a800_paper_20261203/results/width_edges/qwen3_32k/5/quality_cost.csv) · [配对报告](../results/a800_paper_20261203/results/width_edges/qwen3_32k/5/paired.json)
 - [ ] **本地整理论文证据。** 用已有同题收据复算 Mean–Radius 表示与带宽回投的两段差异。需要排名机制诊断时先找同 Query/K 快照，在 CPU 上统一 K 配额对比 extrema、mean-only、Mean–Radius；缺真实快照才从 A800 少量导出。A800 租期结束前核对新增逐题结果、配置、复现日志和需要留存的向量。

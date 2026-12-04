@@ -1,0 +1,134 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.42s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.16s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.06s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.38it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.13it/s]
+llama_32k twilight_quest_int4_kv4 calibration 1/2
+saved 1/2 (22.2 s decode)
+llama_32k twilight_quest_int4_kv4 calibration 2/2
+saved 2/2 (21.8 s decode)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.25s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.01s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.09it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.60it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.30it/s]
+llama_32k twilight_quest_int4_kv4 test 1/64
+saved 1/64 (5.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 2/64
+saved 2/64 (22.3 s decode)
+llama_32k twilight_quest_int4_kv4 test 3/64
+saved 3/64 (3.7 s decode)
+llama_32k twilight_quest_int4_kv4 test 4/64
+saved 4/64 (12.2 s decode)
+llama_32k twilight_quest_int4_kv4 test 5/64
+saved 5/64 (3.6 s decode)
+llama_32k twilight_quest_int4_kv4 test 6/64
+saved 6/64 (22.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 7/64
+saved 7/64 (22.2 s decode)
+llama_32k twilight_quest_int4_kv4 test 8/64
+saved 8/64 (22.3 s decode)
+llama_32k twilight_quest_int4_kv4 test 9/64
+saved 9/64 (4.6 s decode)
+llama_32k twilight_quest_int4_kv4 test 10/64
+saved 10/64 (4.7 s decode)
+llama_32k twilight_quest_int4_kv4 test 11/64
+saved 11/64 (22.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 12/64
+saved 12/64 (2.3 s decode)
+llama_32k twilight_quest_int4_kv4 test 13/64
+saved 13/64 (2.4 s decode)
+llama_32k twilight_quest_int4_kv4 test 14/64
+saved 14/64 (22.2 s decode)
+llama_32k twilight_quest_int4_kv4 test 15/64
+saved 15/64 (4.9 s decode)
+llama_32k twilight_quest_int4_kv4 test 16/64
+saved 16/64 (22.2 s decode)
+llama_32k twilight_quest_int4_kv4 test 17/64
+saved 17/64 (3.7 s decode)
+llama_32k twilight_quest_int4_kv4 test 18/64
+saved 18/64 (6.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 19/64
+saved 19/64 (22.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 20/64
+saved 20/64 (22.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 21/64
+saved 21/64 (22.3 s decode)
+llama_32k twilight_quest_int4_kv4 test 22/64
+saved 22/64 (3.6 s decode)
+llama_32k twilight_quest_int4_kv4 test 23/64
+saved 23/64 (22.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 24/64
+saved 24/64 (3.6 s decode)
+llama_32k twilight_quest_int4_kv4 test 25/64
+saved 25/64 (2.3 s decode)
+llama_32k twilight_quest_int4_kv4 test 26/64
+saved 26/64 (3.3 s decode)
+llama_32k twilight_quest_int4_kv4 test 27/64
+saved 27/64 (4.9 s decode)
+llama_32k twilight_quest_int4_kv4 test 28/64
+saved 28/64 (12.2 s decode)
+llama_32k twilight_quest_int4_kv4 test 29/64
+saved 29/64 (22.4 s decode)
+llama_32k twilight_quest_int4_kv4 test 30/64
+saved 30/64 (22.9 s decode)
+llama_32k twilight_quest_int4_kv4 test 31/64
+saved 31/64 (22.4 s decode)
+llama_32k twilight_quest_int4_kv4 test 32/64
+saved 32/64 (22.9 s decode)
+llama_32k twilight_quest_int4_kv4 test 33/64
+saved 33/64 (5.2 s decode)
+llama_32k twilight_quest_int4_kv4 test 34/64
+saved 34/64 (3.5 s decode)
+llama_32k twilight_quest_int4_kv4 test 35/64
+saved 35/64 (3.5 s decode)
+llama_32k twilight_quest_int4_kv4 test 36/64
+saved 36/64 (6.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 37/64
+saved 37/64 (22.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 38/64
+saved 38/64 (3.6 s decode)
+llama_32k twilight_quest_int4_kv4 test 39/64
+saved 39/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 40/64
+saved 40/64 (22.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 41/64
+saved 41/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 42/64
+saved 42/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 43/64
+saved 43/64 (2.9 s decode)
+llama_32k twilight_quest_int4_kv4 test 44/64
+saved 44/64 (7.3 s decode)
+llama_32k twilight_quest_int4_kv4 test 45/64
+saved 45/64 (3.6 s decode)
+llama_32k twilight_quest_int4_kv4 test 46/64
+saved 46/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 47/64
+saved 47/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 48/64
+saved 48/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 49/64
+saved 49/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 50/64
+saved 50/64 (21.9 s decode)
+llama_32k twilight_quest_int4_kv4 test 51/64
+saved 51/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 52/64
+saved 52/64 (3.6 s decode)
+llama_32k twilight_quest_int4_kv4 test 53/64
+saved 53/64 (3.6 s decode)
+llama_32k twilight_quest_int4_kv4 test 54/64
+saved 54/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 55/64
+saved 55/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 56/64
+saved 56/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 57/64
+saved 57/64 (22.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 58/64
+saved 58/64 (3.8 s decode)
+llama_32k twilight_quest_int4_kv4 test 59/64
+saved 59/64 (22.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 60/64
+saved 60/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 61/64
+saved 61/64 (23.1 s decode)
+llama_32k twilight_quest_int4_kv4 test 62/64
+saved 62/64 (22.2 s decode)
+llama_32k twilight_quest_int4_kv4 test 63/64
+saved 63/64 (22.0 s decode)
+llama_32k twilight_quest_int4_kv4 test 64/64
+saved 64/64 (22.0 s decode)

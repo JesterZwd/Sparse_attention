@@ -1,0 +1,42 @@
+{
+  "panel": "qwen3_32k_fwe",
+  "prompts": 64,
+  "reference": {
+    "official_score_pct": 90.10416666666666,
+    "complete_correct": 47,
+    "generated_tokens": 1496,
+    "bytes_per_decode": 57599774.70391061,
+    "bytes_per_answer": 1288794959.0,
+    "group_steps": 412416,
+    "over_budget_group_steps": 0,
+    "logit_saturations": 0
+  },
+  "uint16": {
+    "official_score_pct": 90.625,
+    "complete_correct": 47,
+    "generated_tokens": 1449,
+    "bytes_per_decode": 57789163.067148015,
+    "bytes_per_answer": 1250593607.0,
+    "group_steps": 398880,
+    "over_budget_group_steps": 0,
+    "logit_saturations": 0
+  },
+  "delta_pp": 0.520833333333337,
+  "ci95_pp": [
+    0.0,
+    1.562500000000011
+  ],
+  "margin_pp": -2.0,
+  "passes_noninferiority": true,
+  "reference_source": {
+    "config_sha256": "a391603c0071ad1cfe190cbdcd6b3c453af934de9d71b6f1f5ffc2ad8a089efd",
+    "completion_sha256": "056a16a5eba30f0f8e3ab9ce53e521d35a15deed1d273b719cb399c98c3fa30d",
+    "predictions_sha256": "22d50edcf9ea9c660e07bb5a01869d656e676a2142bbe9c52fc272283cc13c60",
+    "path": "results/round13_comrad/qwen3_32k_fwe/test/config.json",
+    "gpu": "NVIDIA A800-SXM4-80GB",
+    "torch": "2.5.1+cu124"
+  },
+  "candidate_config_sha256": "c179a40098b5082abf356b5198a09055e703c73d5aff34b5c78e16419c0ad2cc",
+  "candidate_predictions_sha256": "4b40513f5d4e0b4c98f68cbb1d607a368dab49e1df25c96374ec24d4ec03d424",
+  "protocol_sha256": "730edc7128c5897eb19431a2c2b9774ca618dd60de1625e2d6b4827480a88af8"
+}

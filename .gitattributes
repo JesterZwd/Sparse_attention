@@ -2,3 +2,10 @@
 results/round13_comrad/**/*.csv -text whitespace=cr-at-eol
 results/round13_comrad/**/*.json -text
 results/round13_comrad/hardware/sta/*.txt -text -whitespace
+
+# Preserve exact bytes of archived paper receipts and runner snapshots.
+results/a800_paper_20261203/** -text whitespace=cr-at-eol
+results/quest_int4_full/** -text whitespace=cr-at-eol
+results/twilight_quest_int4_kv4/** -text whitespace=cr-at-eol
+results/round14_fixed_backend/independent_pv32/llama_32k/** -text whitespace=cr-at-eol
+results/physical_read_floors.json -text whitespace=cr-at-eol

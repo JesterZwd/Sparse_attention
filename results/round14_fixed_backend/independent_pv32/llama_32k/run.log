@@ -1,0 +1,68 @@
+2026-12-03T10:31:25+08:00
+llama_32k: 64 archived M prompts and physical ledgers verified
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.03s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.07it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.51it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.30it/s]
+llama_32k uint16 1/64
+llama_32k uint16 2/64
+llama_32k uint16 3/64
+llama_32k uint16 4/64
+llama_32k uint16 5/64
+llama_32k uint16 6/64
+llama_32k uint16 7/64
+llama_32k uint16 8/64
+llama_32k uint16 9/64
+llama_32k uint16 10/64
+llama_32k uint16 11/64
+llama_32k uint16 12/64
+llama_32k uint16 13/64
+llama_32k uint16 14/64
+llama_32k uint16 15/64
+llama_32k uint16 16/64
+llama_32k uint16 17/64
+llama_32k uint16 18/64
+llama_32k uint16 19/64
+llama_32k uint16 20/64
+llama_32k uint16 21/64
+llama_32k uint16 22/64
+llama_32k uint16 23/64
+llama_32k uint16 24/64
+llama_32k uint16 25/64
+llama_32k uint16 26/64
+llama_32k uint16 27/64
+llama_32k uint16 28/64
+llama_32k uint16 29/64
+llama_32k uint16 30/64
+llama_32k uint16 31/64
+llama_32k uint16 32/64
+llama_32k uint16 33/64
+llama_32k uint16 34/64
+llama_32k uint16 35/64
+llama_32k uint16 36/64
+llama_32k uint16 37/64
+llama_32k uint16 38/64
+llama_32k uint16 39/64
+llama_32k uint16 40/64
+llama_32k uint16 41/64
+llama_32k uint16 42/64
+llama_32k uint16 43/64
+llama_32k uint16 44/64
+llama_32k uint16 45/64
+llama_32k uint16 46/64
+llama_32k uint16 47/64
+llama_32k uint16 48/64
+llama_32k uint16 49/64
+llama_32k uint16 50/64
+llama_32k uint16 51/64
+llama_32k uint16 52/64
+llama_32k uint16 53/64
+llama_32k uint16 54/64
+llama_32k uint16 55/64
+llama_32k uint16 56/64
+llama_32k uint16 57/64
+llama_32k uint16 58/64
+llama_32k uint16 59/64
+llama_32k uint16 60/64
+llama_32k uint16 61/64
+llama_32k uint16 62/64
+llama_32k uint16 63/64
+llama_32k uint16 64/64
+/root/autodl-tmp/CoMRAD-round13/.cache/comrad-pv32-llama-32k-20261203/output/llama_32k.archived-reference.paired.json

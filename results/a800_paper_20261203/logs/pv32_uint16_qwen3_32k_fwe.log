@@ -1,0 +1,67 @@
+qwen3_32k_fwe: 64 archived M prompts and physical ledgers verified
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.16it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.27it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.85it/s]
+qwen3_32k_fwe uint16 1/64
+qwen3_32k_fwe uint16 2/64
+qwen3_32k_fwe uint16 3/64
+qwen3_32k_fwe uint16 4/64
+qwen3_32k_fwe uint16 5/64
+qwen3_32k_fwe uint16 6/64
+qwen3_32k_fwe uint16 7/64
+qwen3_32k_fwe uint16 8/64
+qwen3_32k_fwe uint16 9/64
+qwen3_32k_fwe uint16 10/64
+qwen3_32k_fwe uint16 11/64
+qwen3_32k_fwe uint16 12/64
+qwen3_32k_fwe uint16 13/64
+qwen3_32k_fwe uint16 14/64
+qwen3_32k_fwe uint16 15/64
+qwen3_32k_fwe uint16 16/64
+qwen3_32k_fwe uint16 17/64
+qwen3_32k_fwe uint16 18/64
+qwen3_32k_fwe uint16 19/64
+qwen3_32k_fwe uint16 20/64
+qwen3_32k_fwe uint16 21/64
+qwen3_32k_fwe uint16 22/64
+qwen3_32k_fwe uint16 23/64
+qwen3_32k_fwe uint16 24/64
+qwen3_32k_fwe uint16 25/64
+qwen3_32k_fwe uint16 26/64
+qwen3_32k_fwe uint16 27/64
+qwen3_32k_fwe uint16 28/64
+qwen3_32k_fwe uint16 29/64
+qwen3_32k_fwe uint16 30/64
+qwen3_32k_fwe uint16 31/64
+qwen3_32k_fwe uint16 32/64
+qwen3_32k_fwe uint16 33/64
+qwen3_32k_fwe uint16 34/64
+qwen3_32k_fwe uint16 35/64
+qwen3_32k_fwe uint16 36/64
+qwen3_32k_fwe uint16 37/64
+qwen3_32k_fwe uint16 38/64
+qwen3_32k_fwe uint16 39/64
+qwen3_32k_fwe uint16 40/64
+qwen3_32k_fwe uint16 41/64
+qwen3_32k_fwe uint16 42/64
+qwen3_32k_fwe uint16 43/64
+qwen3_32k_fwe uint16 44/64
+qwen3_32k_fwe uint16 45/64
+qwen3_32k_fwe uint16 46/64
+qwen3_32k_fwe uint16 47/64
+qwen3_32k_fwe uint16 48/64
+qwen3_32k_fwe uint16 49/64
+qwen3_32k_fwe uint16 50/64
+qwen3_32k_fwe uint16 51/64
+qwen3_32k_fwe uint16 52/64
+qwen3_32k_fwe uint16 53/64
+qwen3_32k_fwe uint16 54/64
+qwen3_32k_fwe uint16 55/64
+qwen3_32k_fwe uint16 56/64
+qwen3_32k_fwe uint16 57/64
+qwen3_32k_fwe uint16 58/64
+qwen3_32k_fwe uint16 59/64
+qwen3_32k_fwe uint16 60/64
+qwen3_32k_fwe uint16 61/64
+qwen3_32k_fwe uint16 62/64
+qwen3_32k_fwe uint16 63/64
+qwen3_32k_fwe uint16 64/64
+/root/autodl-tmp/CoMRAD-round13/.cache/comrad-paper-a800-20261203/results/pv32_uint16/qwen3_32k_fwe.archived-reference.paired.json
