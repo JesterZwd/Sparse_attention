@@ -1,0 +1,10 @@
+qwen3_64k_multivalue: 8/64 frozen test prompts, 8 with value spans
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.03it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.33it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.89it/s]
+qwen3_64k_multivalue rank attribution 1/8
+qwen3_64k_multivalue rank attribution 2/8
+qwen3_64k_multivalue rank attribution 3/8
+qwen3_64k_multivalue rank attribution 4/8
+qwen3_64k_multivalue rank attribution 5/8
+qwen3_64k_multivalue rank attribution 6/8
+qwen3_64k_multivalue rank attribution 7/8
+qwen3_64k_multivalue rank attribution 8/8

@@ -1,0 +1,10 @@
+llama_32k: 8/64 frozen test prompts, 8 with value spans
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.19s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.06it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.20it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.76it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.41it/s]
+llama_32k rank attribution 1/8
+llama_32k rank attribution 2/8
+llama_32k rank attribution 3/8
+llama_32k rank attribution 4/8
+llama_32k rank attribution 5/8
+llama_32k rank attribution 6/8
+llama_32k rank attribution 7/8
+llama_32k rank attribution 8/8

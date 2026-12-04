@@ -9,3 +9,4 @@ results/quest_int4_full/** -text whitespace=cr-at-eol
 results/twilight_quest_int4_kv4/** -text whitespace=cr-at-eol
 results/round14_fixed_backend/independent_pv32/llama_32k/** -text whitespace=cr-at-eol
 results/physical_read_floors.json -text whitespace=cr-at-eol
+results/comrad_algorithm_optimization_20261204/** -text whitespace=cr-at-eol
