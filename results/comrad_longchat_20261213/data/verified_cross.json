@@ -1,0 +1,591 @@
+{
+  "gov_report_10_eos": {
+    "arms": {
+      "A": {
+        "echo": 1,
+        "eos": 1,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "M": {
+        "echo": 0,
+        "eos": 2,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 2,
+        "short_tested": 2
+      },
+      "denom01": {
+        "echo": 0,
+        "eos": 0,
+        "n": 2,
+        "same_next_as_dense": 2,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "dense01": {
+        "echo": 0,
+        "eos": 0,
+        "n": 2,
+        "same_next_as_dense": 2,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "fullV": {
+        "echo": 1,
+        "eos": 1,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "keep_scale": {
+        "echo": 0,
+        "eos": 0,
+        "n": 2,
+        "same_next_as_dense": 2,
+        "short_failed": 0,
+        "short_tested": 2
+      },
+      "no_fallback": {
+        "echo": 0,
+        "eos": 2,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "oracle": {
+        "echo": 1,
+        "eos": 1,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "plus8": {
+        "echo": 0,
+        "eos": 0,
+        "n": 2,
+        "same_next_as_dense": 2,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "quest": {
+        "echo": 1,
+        "eos": 1,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "top_plain": {
+        "echo": 1,
+        "eos": 1,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 2,
+        "short_tested": 2
+      },
+      "top_scale": {
+        "echo": 0,
+        "eos": 0,
+        "n": 2,
+        "same_next_as_dense": 2,
+        "short_failed": 0,
+        "short_tested": 2
+      },
+      "twilight": {
+        "echo": 1,
+        "eos": 1,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      }
+    },
+    "dense_second_match": 2,
+    "first_six_match": 2,
+    "n": 2,
+    "native_first_match": 2,
+    "reproduced": 2
+  },
+  "gov_report_7_echo": {
+    "arms": {
+      "A": {
+        "echo": 1,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "M": {
+        "echo": 1,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 0,
+        "short_failed": 1,
+        "short_tested": 1
+      },
+      "denom01": {
+        "echo": 0,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 1,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "dense01": {
+        "echo": 0,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 1,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "fullV": {
+        "echo": 1,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "keep_scale": {
+        "echo": 0,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 1,
+        "short_failed": 0,
+        "short_tested": 1
+      },
+      "no_fallback": {
+        "echo": 1,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "oracle": {
+        "echo": 1,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "plus8": {
+        "echo": 0,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 1,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "quest": {
+        "echo": 0,
+        "eos": 1,
+        "n": 1,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "top_plain": {
+        "echo": 1,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 0,
+        "short_failed": 1,
+        "short_tested": 1
+      },
+      "top_scale": {
+        "echo": 0,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 1,
+        "short_failed": 0,
+        "short_tested": 1
+      },
+      "twilight": {
+        "echo": 1,
+        "eos": 0,
+        "n": 1,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      }
+    },
+    "dense_second_match": 2,
+    "first_six_match": 1,
+    "n": 2,
+    "native_first_match": 2,
+    "reproduced": 1
+  },
+  "gov_report_7_eos": {
+    "arms": {
+      "A": {
+        "echo": 1,
+        "eos": 5,
+        "n": 6,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "M": {
+        "echo": 0,
+        "eos": 6,
+        "n": 6,
+        "same_next_as_dense": 0,
+        "short_failed": 6,
+        "short_tested": 6
+      },
+      "denom01": {
+        "echo": 0,
+        "eos": 0,
+        "n": 6,
+        "same_next_as_dense": 6,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "dense01": {
+        "echo": 0,
+        "eos": 0,
+        "n": 6,
+        "same_next_as_dense": 5,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "fullV": {
+        "echo": 0,
+        "eos": 6,
+        "n": 6,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "keep_scale": {
+        "echo": 0,
+        "eos": 0,
+        "n": 6,
+        "same_next_as_dense": 5,
+        "short_failed": 0,
+        "short_tested": 6
+      },
+      "no_fallback": {
+        "echo": 0,
+        "eos": 5,
+        "n": 6,
+        "same_next_as_dense": 1,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "oracle": {
+        "echo": 0,
+        "eos": 4,
+        "n": 6,
+        "same_next_as_dense": 1,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "plus8": {
+        "echo": 0,
+        "eos": 0,
+        "n": 6,
+        "same_next_as_dense": 6,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "quest": {
+        "echo": 3,
+        "eos": 3,
+        "n": 6,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "top_plain": {
+        "echo": 0,
+        "eos": 6,
+        "n": 6,
+        "same_next_as_dense": 0,
+        "short_failed": 6,
+        "short_tested": 6
+      },
+      "top_scale": {
+        "echo": 0,
+        "eos": 0,
+        "n": 6,
+        "same_next_as_dense": 5,
+        "short_failed": 0,
+        "short_tested": 6
+      },
+      "twilight": {
+        "echo": 2,
+        "eos": 3,
+        "n": 6,
+        "same_next_as_dense": 1,
+        "short_failed": 0,
+        "short_tested": 0
+      }
+    },
+    "dense_second_match": 6,
+    "first_six_match": 6,
+    "n": 6,
+    "native_first_match": 6,
+    "reproduced": 6
+  },
+  "hotpotqa_10_eos": {
+    "arms": {
+      "A": {
+        "echo": 0,
+        "eos": 2,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "M": {
+        "echo": 0,
+        "eos": 2,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 2,
+        "short_tested": 2
+      },
+      "denom01": {
+        "echo": 0,
+        "eos": 0,
+        "n": 2,
+        "same_next_as_dense": 1,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "dense01": {
+        "echo": 0,
+        "eos": 0,
+        "n": 2,
+        "same_next_as_dense": 2,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "fullV": {
+        "echo": 0,
+        "eos": 2,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "keep_scale": {
+        "echo": 0,
+        "eos": 0,
+        "n": 2,
+        "same_next_as_dense": 2,
+        "short_failed": 0,
+        "short_tested": 2
+      },
+      "no_fallback": {
+        "echo": 0,
+        "eos": 2,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "oracle": {
+        "echo": 0,
+        "eos": 1,
+        "n": 2,
+        "same_next_as_dense": 1,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "plus8": {
+        "echo": 0,
+        "eos": 0,
+        "n": 2,
+        "same_next_as_dense": 1,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "quest": {
+        "echo": 0,
+        "eos": 2,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "snap": {
+        "echo": 0,
+        "eos": 0,
+        "n": 2,
+        "same_next_as_dense": 2,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "top_plain": {
+        "echo": 0,
+        "eos": 2,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 2,
+        "short_tested": 2
+      },
+      "top_scale": {
+        "echo": 0,
+        "eos": 0,
+        "n": 2,
+        "same_next_as_dense": 2,
+        "short_failed": 0,
+        "short_tested": 2
+      },
+      "twilight": {
+        "echo": 0,
+        "eos": 2,
+        "n": 2,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      }
+    },
+    "dense_second_match": 2,
+    "first_six_match": 2,
+    "n": 2,
+    "native_first_match": 2,
+    "reproduced": 2
+  },
+  "hotpotqa_7_echo": {
+    "arms": {},
+    "dense_second_match": 2,
+    "first_six_match": 0,
+    "n": 2,
+    "native_first_match": 2,
+    "reproduced": 0
+  },
+  "hotpotqa_7_eos": {
+    "arms": {
+      "A": {
+        "echo": 0,
+        "eos": 4,
+        "n": 4,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "M": {
+        "echo": 0,
+        "eos": 4,
+        "n": 4,
+        "same_next_as_dense": 0,
+        "short_failed": 4,
+        "short_tested": 4
+      },
+      "denom01": {
+        "echo": 1,
+        "eos": 0,
+        "n": 4,
+        "same_next_as_dense": 2,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "dense01": {
+        "echo": 0,
+        "eos": 0,
+        "n": 4,
+        "same_next_as_dense": 4,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "fullV": {
+        "echo": 0,
+        "eos": 4,
+        "n": 4,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "keep_scale": {
+        "echo": 0,
+        "eos": 0,
+        "n": 4,
+        "same_next_as_dense": 4,
+        "short_failed": 0,
+        "short_tested": 4
+      },
+      "no_fallback": {
+        "echo": 0,
+        "eos": 4,
+        "n": 4,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "oracle": {
+        "echo": 0,
+        "eos": 4,
+        "n": 4,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "plus8": {
+        "echo": 0,
+        "eos": 0,
+        "n": 4,
+        "same_next_as_dense": 4,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "quest": {
+        "echo": 0,
+        "eos": 4,
+        "n": 4,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "snap": {
+        "echo": 0,
+        "eos": 0,
+        "n": 4,
+        "same_next_as_dense": 4,
+        "short_failed": 0,
+        "short_tested": 0
+      },
+      "top_plain": {
+        "echo": 0,
+        "eos": 4,
+        "n": 4,
+        "same_next_as_dense": 0,
+        "short_failed": 4,
+        "short_tested": 4
+      },
+      "top_scale": {
+        "echo": 0,
+        "eos": 0,
+        "n": 4,
+        "same_next_as_dense": 4,
+        "short_failed": 0,
+        "short_tested": 4
+      },
+      "twilight": {
+        "echo": 0,
+        "eos": 4,
+        "n": 4,
+        "same_next_as_dense": 0,
+        "short_failed": 0,
+        "short_tested": 0
+      }
+    },
+    "dense_second_match": 4,
+    "first_six_match": 4,
+    "n": 4,
+    "native_first_match": 4,
+    "reproduced": 4
+  }
+}

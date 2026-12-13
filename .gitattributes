@@ -11,3 +11,4 @@ results/round14_fixed_backend/independent_pv32/llama_32k/** -text whitespace=cr-
 results/physical_read_floors.json -text whitespace=cr-at-eol
 results/comrad_algorithm_optimization_20261204/** -text whitespace=cr-at-eol
 results/comrad_k_reinvestment_20261204/** -text whitespace=cr-at-eol
+results/comrad_longchat_20261213/** -text whitespace=cr-at-eol

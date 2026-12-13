@@ -79,3 +79,7 @@ Qwen3 32K Multi-Value 外部基线及 Qwen3 的 7%／10% 扩展仍按上表的 P
 - [ ] **先用 CPU 整理已有宽度证据。** 基准为 128／96／80／64 维，对应 144／112／96／80 B。归档已有 32K 同 K 的 **112 B 对 96 B 独立生成**、80 B 小样本校准和共同状态分析。保留不同证据层级。单列同宽度的贡献排序与 K 幅值排序结果，用于界定排序指标本身的证据。 [Round 12 扫描](https://github.com/JesterZwd/Sparse_attention/blob/577feffaa85e2b1256f8a28e735a1fd1121ed719/results/round12_frontend/checkpoint.md) · [Round 10 同宽度对照](https://github.com/JesterZwd/Sparse_attention/blob/577feffaa85e2b1256f8a28e735a1fd1121ed719/results/round10_summary_64k/checkpoint.md)
 - [x] **完成四档同初选 K 配额消融。** Round 12 Qwen3 32K Multi-Value 的冻结 128 题补测 144 B／80 B，复用同题 112 B／96 B。80 B 相对 112 B 每步少读约 16.0%，分差 −0.20 pp，95% 区间 [−2.34, +1.95] pp。144 B 有 24.50% 的组步采用安全前缀回退。 [宽度 CSV](../results/a800_paper_20261203/results/width_edges/qwen3_32k/5/quality_cost.csv) · [配对报告](../results/a800_paper_20261203/results/width_edges/qwen3_32k/5/paired.json)
 - [ ] **本地整理论文证据。** 用已有同题收据复算 Mean–Radius 表示与带宽回投的两段差异。需要排名机制诊断时先找同 Query/K 快照，在 CPU 上统一 K 配额对比 extrema、mean-only、Mean–Radius；缺真实快照才从 A800 少量导出。A800 租期结束前核对新增逐题结果、配置、复现日志和需要留存的向量。
+
+## 6. LongChat 工作站补测与异常诊断
+
+- [x] **2026-12-13 已归档。** RTX 3090 完成 LongBench v1 三任务 48 题的 5%／7%／10% 预检和可行组实验。CPU 复验 Qasper 的 25 个题目与预算组合，并对 GovReport 和 HotpotQA 做 18 个异常组合的短重放。运行时检索对照为 INT4 QUEST 整页 KV4 和 Twilight KV4，SnapKV 按静态缓存裁剪单列。前两层补权重可缓解原有提前结束，但 10% 档在两档共同题集上的质量下降。保留原版 M，干预仅作诊断。工作站输入加预留输出上限为 12,288 tokens，以上结果与 A800 长上下文面板分列。[报告](../results/comrad_longchat_20261213/README.md) · [逐题数据与复算](../results/comrad_longchat_20261213/DATA.md) · [质量及读量](../results/comrad_longchat_20261213/data/quality_cost.csv)

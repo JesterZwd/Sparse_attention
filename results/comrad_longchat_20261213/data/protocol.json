@@ -1,0 +1,195 @@
+{
+  "cpu": {
+    "budgets": "10,7",
+    "cache_policy": "fresh native prefill",
+    "changed_layers": [
+      0,
+      1
+    ],
+    "controls": "full",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "frozen_mask": "b28396c11ffd09b4cf8121e338633ac629ae086d9a8952d56c0931ab92b7ee88",
+    "kv_bits": 4,
+    "model": "LongChat-7B-v1.5-32K",
+    "note": "Diagnosis only. No minimum answer length, EOS ban, teacher forcing in scored routes, or retuning per task.",
+    "observation": 32,
+    "pilot_config": "176c302fc70c0a4e545a1a27023f33dae9b1f2fa4633e9ebdf571ad506c59bbb",
+    "pool": 5,
+    "routes": "M,top_plain,top_scale,keep_scale,quest,twilight,A,snap",
+    "scale": "optional K logit += log(number of unprotected history pages / number of sampled non-protected pages)",
+    "source": {
+      "audit_pairs.py": "78e42e3c195b60643218b6b5a37e0724f1b358cf7900c63de8b60d179855f4e1",
+      "layer_diagnosis.py": "01fbe4a3f7d39550f65b1aa6801f5b8fa9caf3e4017f96cb15949213509bafa7",
+      "paired_replay.py": "d9033bcce98a0ab30461c5d4bc3a4b80cd614f930079d91d3fd691b8b3192846",
+      "prepare_probe.py": "445fcb034c9567c0409b4ef30f46965335afebe7b46459df2054a0807e136f42",
+      "probe_variants.py": "266aa23c99698a78ec2e52bee58adcf233e2e65ed7a1e78d02b6f8ef8e1e4a7d",
+      "run_quest_full.py": "c213a617ffaf76aba1143de29b2be8ac99b3cae50685cfbae96950b5a971e69a",
+      "run_snapkv_kv4.py": "64fec3239300dd2cf3173da0abf702fdb58fe64058eb545daf1867f7a7b6f670",
+      "run_twilight_kv4.py": "64d72216024429ad30b1076dd2b9fcb059144bbdd009fc54b0dd6b4bf41db6a3"
+    },
+    "split": "3090-pilot",
+    "tasks": "qasper",
+    "top_p": 0.95,
+    "torch": "2.5.1+cu124",
+    "version": 1
+  },
+  "cross_source": {
+    "cross_replay.py": "3c6670d7855c3ce2aca5261a8951523b58629551daf8d615a6eb20806acf6ecb",
+    "layer_diagnosis.py": "01fbe4a3f7d39550f65b1aa6801f5b8fa9caf3e4017f96cb15949213509bafa7",
+    "paired_replay.py": "d9033bcce98a0ab30461c5d4bc3a4b80cd614f930079d91d3fd691b8b3192846",
+    "prepare_probe.py": "445fcb034c9567c0409b4ef30f46965335afebe7b46459df2054a0807e136f42",
+    "probe_variants.py": "266aa23c99698a78ec2e52bee58adcf233e2e65ed7a1e78d02b6f8ef8e1e4a7d"
+  },
+  "data_revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672",
+  "dataset": "THUDM/LongBench",
+  "ds_twilight": {
+    "config_sha256": "db6063ccd939d237213e1a7b92c0ae0abe085cd0c335349c34f3f2edc782f2de",
+    "settings": {
+      "compressor": {
+        "type": "none"
+      },
+      "selector": {
+        "quant_bit": 2,
+        "r": 64,
+        "selected_channel": "q",
+        "token_budget": 8192,
+        "type": "ds"
+      },
+      "skip_first_two_layers": true,
+      "use_estimated_weights_in_attn": false,
+      "weight_estimator": {
+        "quant_bit": 4,
+        "type": "min_max_quant"
+      },
+      "weight_pruner": {
+        "threshold": 0.85,
+        "type": "top_p"
+      }
+    }
+  },
+  "fit": {
+    "passage_count": {
+      "ids": [
+        "7355e5120c71a7041ad886fd9ae11f0a8209260e463603c0",
+        "cc350d0c2d864c38ff76f5a8e30390e7067d69bbeb37d484"
+      ],
+      "prompt_tokens": [
+        6212,
+        8137
+      ],
+      "reserved_new_tokens": 17,
+      "sha256": "d92e949457644d95527271459223cf77b700bff80958b13c6b0814a884e2e96e"
+    },
+    "samsum": {
+      "ids": [
+        "95d0c2004805a0f406b92cd01b11b761424dc313c2140a4a",
+        "878eb0930e9983706fb3aad21f71f087fe022f4ce57d5565"
+      ],
+      "prompt_tokens": [
+        3499,
+        6418
+      ],
+      "reserved_new_tokens": 17,
+      "sha256": "a22505454f79b77e38b32cabd0737b44904622f65b1a0294d7fb5f37f967c695"
+    }
+  },
+  "gpu_10pct": {
+    "config": "176c302fc70c0a4e545a1a27023f33dae9b1f2fa4633e9ebdf571ad506c59bbb",
+    "masks": "b28396c11ffd09b4cf8121e338633ac629ae086d9a8952d56c0931ab92b7ee88",
+    "preflight": "3fa953348b75fd629226b75a2090fb29fb6ee6ac54b6beffacf37cfb2310d591",
+    "summary": "6e0e9033acc4383454cf3bf878520677ad905874a88df882c336b18e7fae96a3"
+  },
+  "gpu_5pct": {
+    "config": "8aca68a825f183e38dfafca71eaf5b14f4bed977fd44fe3981827eac37b06941",
+    "masks": "b28396c11ffd09b4cf8121e338633ac629ae086d9a8952d56c0931ab92b7ee88",
+    "preflight": "21bb206e4232b1fb817bcd151175756a45b18a560392f5c8ced302824b267711",
+    "summary": "5187c126b2848e4abd23625f9dd1c20b39fe9633817604631dc7ea5a65cb31f5"
+  },
+  "gpu_7pct": {
+    "config": "0e2e2cca3c105265c60b183e7fb49555f94faab086b7ddd9c1561ec01fd75845",
+    "masks": "b28396c11ffd09b4cf8121e338633ac629ae086d9a8952d56c0931ab92b7ee88",
+    "preflight": "8843b6566296f336472155c405db1c0b92058a7ebf9fbb46130056c3f63a7cd1",
+    "summary": "4030615e05fc16089c881f8fce79f1929a524f0772412d98f9b40b800bc5f238"
+  },
+  "limits": {
+    "3090-fit": 8192,
+    "3090-pilot": 12288,
+    "3090-smoke": 12288
+  },
+  "model": "lmsys/longchat-7b-v1.5-32k",
+  "model_metadata": {
+    "attention": "sdpa",
+    "geometry": {
+      "attention_scaling": 0.08838834764831845,
+      "configured_sliding_window": null,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "k_norm_layers": 0,
+      "max_position_embeddings": 4096,
+      "model_type": "llama",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 32,
+      "num_key_value_heads": 32,
+      "q_norm_layers": 0,
+      "query_heads_per_kv_head": 1,
+      "rms_norm_eps": 1e-05,
+      "rope_scaling": {
+        "factor": 8.0,
+        "rope_type": "linear",
+        "type": "linear"
+      },
+      "rope_theta": 10000.0,
+      "sliding_window": null
+    },
+    "source_manifest_sha256": "28924aa81ecc25d1a03d1afd8440bb18f6924e95a2112adb6d12eca560732618",
+    "torch_version": "2.5.1+cu124",
+    "transformers_version": "4.51.3",
+    "weights_dtype": "bfloat16"
+  },
+  "model_revision": "389eea141540fe7d2c314eacdfe980ae1415c6c0",
+  "panel_task_sha256": {
+    "gov_report": "1149b37e337aed4b0e5434bff388550e3c99ffc615a22ec0cc19eec1cb9dce36",
+    "hotpotqa": "3c34d68ee014826f377d4ad5698ed5554deb3e1d65e7699ae380f84930a13f62",
+    "qasper": "ccfc7f45083c129eb704af935d29cc851a1abb153780d37465a10964eb96c136"
+  },
+  "pilot": {
+    "generation_sha256": "dc857d8e9bb0f531c031f22f7dbfbc68073f0ceab27ae357d51aa1f36547d741",
+    "panel_sha256": "92227850ff9aa0a44895ad199b3e468247e5187646e780f508be6f51687d562b",
+    "prompt_sha256": "6732d60c21c786579dfcc937f6537af91ea02daec5ab078d7db962fb17934732",
+    "routes": {
+      "comrad_refresh": 1,
+      "comrad_reuse2": 2,
+      "comrad_reuse4": 4
+    },
+    "runner_sha256": "28324f75a1b45b1f0f8ad73ce5b5253701711519d7d26103a3d7d645c4b0a3ae",
+    "source": {
+      "run_comrad_optimization": "f556fd20f06a1610a0192939d694ae5500d9e399cbc52b02881f3b6462116a02",
+      "run_snapkv_kv4": "64fec3239300dd2cf3173da0abf702fdb58fe64058eb545daf1867f7a7b6f670",
+      "scripts.run_round11": "94539cb894ca2ba0ab7e984c0dc2f857216f0973b7611fa550e239b9476a7b71"
+    }
+  },
+  "snapkv_4096": {
+    "config_sha256": "2cd6ec9c29d521b69f45b7c2f91671bb15aa9a7321d4bb2b381c6deef44dac17",
+    "settings": {
+      "compressor": {
+        "kernel_size": 7,
+        "max_capacity_prompt": 4096,
+        "pooling": "maxpool",
+        "type": "snap_kv",
+        "window_size": 32
+      },
+      "selector": {
+        "type": "none"
+      },
+      "skip_first_two_layers": false,
+      "use_estimated_weights_in_attn": false,
+      "weight_estimator": {
+        "type": "none"
+      },
+      "weight_pruner": {
+        "type": "none"
+      }
+    }
+  }
+}
